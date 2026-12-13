@@ -38,6 +38,17 @@ def test_kenney_catalog_loads_in_mcp_package():
     assert len(catalog["packs"]) >= 5
 
 
+def test_kenney_fetch_refuses_while_downloads_are_suspended():
+    """kenney.nl's catalog URLs redirect to HTML pages (2026-11): fetch must
+    not hand one to the editor, which would try to unzip a web page."""
+    from gladekit_mcp.asset_pipeline.providers.kenney import KenneyProvider, _load_catalog
+
+    pack = _load_catalog()["packs"][0]
+    with pytest.raises(ValueError, match="Kenney downloads are unavailable") as exc:
+        KenneyProvider().fetch(pack["id"])
+    assert pack["official_page"] in str(exc.value)
+
+
 def test_orchestrator_search_runs_locally():
     from gladekit_mcp.asset_pipeline import AssetSpec, AssetType, search
 

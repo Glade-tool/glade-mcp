@@ -21,6 +21,14 @@ from .base import AssetProvider, FetchResult
 
 logger = logging.getLogger(__name__)
 
+# kenney.nl dropped direct zip links around 2026-11: every catalog download_url
+# now 302-redirects to the pack's HTML page, and the site's Download button
+# requests a per-click signed link that needs a browser session (403 without
+# one). Dispatching a catalog URL hands the editor an HTML page to unzip, so
+# fetch() refuses with the pack page instead, until downloads come from a
+# source GladeKit controls.
+_DOWNLOADS_SUSPENDED = True
+
 _CATALOG_PATH = Path(__file__).resolve().parent.parent / "catalogs" / "kenney.json"
 
 # Tokens that aren't useful for matching (too generic).
@@ -176,6 +184,14 @@ class KenneyProvider(AssetProvider):
                 f"Kenney candidate {candidate_id} has no download_url. "
                 f"Run scripts/build_kenney_index.py to refresh the catalog "
                 f"and resolve download URLs from {pack.get('official_page')}."
+            )
+
+        if _DOWNLOADS_SUSPENDED:
+            raise ValueError(
+                "Kenney downloads are unavailable: kenney.nl no longer serves direct "
+                f"download links. Ask the user to download {pack.get('name') or candidate_id} "
+                f"from {pack.get('official_page') or 'https://kenney.nl'} and add it to "
+                "the project themselves."
             )
 
         provider_license = _LICENSE_MAP.get(catalog.get("license"), License.UNKNOWN)
