@@ -21,13 +21,13 @@ from .base import AssetProvider, FetchResult
 
 logger = logging.getLogger(__name__)
 
-# kenney.nl dropped direct zip links around 2026-11: every catalog download_url
-# now 302-redirects to the pack's HTML page, and the site's Download button
-# requests a per-click signed link that needs a browser session (403 without
-# one). Dispatching a catalog URL hands the editor an HTML page to unzip, so
-# fetch() refuses with the pack page instead, until downloads come from a
-# source GladeKit controls.
-_DOWNLOADS_SUSPENDED = True
+# kenney.nl dropped direct zip links around 2026-11: its old URLs 302-redirect
+# to the pack's HTML page, and the Download button requests a per-click signed
+# link that needs a browser session. The packs are CC0, so GladeKit mirrors
+# them (proxy/app/scripts/mirror_kenney.py uploads a zip and points the pack's
+# download_url here). fetch() serves only mirror URLs: anything else would hand
+# the editor an HTML page to unzip, so it is refused with the pack page instead.
+MIRROR_URL_PREFIX = "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/"
 
 _CATALOG_PATH = Path(__file__).resolve().parent.parent / "catalogs" / "kenney.json"
 
@@ -182,11 +182,11 @@ class KenneyProvider(AssetProvider):
         if not download_url:
             raise ValueError(
                 f"Kenney candidate {candidate_id} has no download_url. "
-                f"Run scripts/build_kenney_index.py to refresh the catalog "
-                f"and resolve download URLs from {pack.get('official_page')}."
+                f"Mirror it with proxy/app/scripts/mirror_kenney.py (download the pack "
+                f"from {pack.get('official_page')} first)."
             )
 
-        if _DOWNLOADS_SUSPENDED:
+        if not download_url.startswith(MIRROR_URL_PREFIX):
             raise ValueError(
                 "Kenney downloads are unavailable: kenney.nl no longer serves direct "
                 f"download links. Ask the user to download {pack.get('name') or candidate_id} "

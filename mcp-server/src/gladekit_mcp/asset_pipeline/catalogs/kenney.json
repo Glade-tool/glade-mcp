@@ -30,9 +30,11 @@
       ],
       "approx_assets": 200,
       "official_page": "https://kenney.nl/assets/pixel-platformer",
-      "download_url": "https://kenney.nl/media/pages/assets/pixel-platformer/33bb4921eb-1696667883/kenney_pixel-platformer.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/pixel-platformer.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/pixel-platformer/bf585643f0-1696667860/samplea.png",
-      "url_fingerprint": "54f4449aea6c"
+      "url_fingerprint": "b39d9dd7dcff",
+      "download_sha256": "d01a196dbe3cc964e00d83ba3b987df62f332dc9260c9f941b4fbcc9047130f4",
+      "download_bytes": 260312
     },
     {
       "id": "kenney/platformer-art-pixel",
@@ -55,9 +57,11 @@
       ],
       "approx_assets": 900,
       "official_page": "https://kenney.nl/assets/platformer-art-pixel",
-      "download_url": "https://kenney.nl/media/pages/assets/platformer-art-pixel/7a87f3ab92-1774772636/kenney_platformer-art-pixel.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/platformer-art-pixel.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/platformer-art-pixel/e0ce345e1d-1677696731/sample.png",
-      "url_fingerprint": "4383875feb0f"
+      "url_fingerprint": "c390a51d46b5",
+      "download_sha256": "83407f66d33231f771db3d64ce72330d44919ecd82c147d6bb74d68a42a3701e",
+      "download_bytes": 367310
     },
     {
       "id": "kenney/1-bit-pack",
@@ -77,9 +81,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/1-bit-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/1-bit-pack/aa867a1f37-1677578516/kenney_1-bit-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/1-bit-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/1-bit-pack/263abe0f15-1677578508/sample_fantasy.png",
-      "url_fingerprint": "23b58bbef8d0"
+      "url_fingerprint": "13603a147eb7",
+      "download_sha256": "129a0e74e1dc9091a769d5118be5c88780484c7a3771ee33ac9ef0df02583a9a",
+      "download_bytes": 657579
     },
     {
       "id": "kenney/monochrome-rpg",
@@ -99,9 +105,11 @@
       ],
       "approx_assets": 130,
       "official_page": "https://kenney.nl/assets/monochrome-rpg",
-      "download_url": "https://kenney.nl/media/pages/assets/monochrome-rpg/03f49efc13-1674742619/kenney_monochrome-rpg.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/monochrome-rpg.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/monochrome-rpg/eec112fdaa-1674742616/sample.png",
-      "url_fingerprint": "01ad8b41a9a1"
+      "url_fingerprint": "87598d71db85",
+      "download_sha256": "1658b659c0c79eee5cc5ec8ccff3a2643ad097b59ae76b7e4fbc12e301815f00",
+      "download_bytes": 387381
     },
     {
       "id": "kenney/tiny-town",
@@ -123,9 +131,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/tiny-town",
-      "download_url": "https://kenney.nl/media/pages/assets/tiny-town/a415fbeb49-1735736916/kenney_tiny-town.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/tiny-town.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/tiny-town/e241a9f6c0-1674742338/sample.png",
-      "url_fingerprint": "a44d3d34e796"
+      "url_fingerprint": "c098889f5717",
+      "download_sha256": "9768692dccff1d706408a5aedd6ca4f6cd1409506cbc84cb2f862919764be977",
+      "download_bytes": 182243
     },
     {
       "id": "kenney/tiny-dungeon",
@@ -146,9 +156,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/tiny-dungeon",
-      "download_url": "https://kenney.nl/media/pages/assets/tiny-dungeon/f8422efb44-1674742415/kenney_tiny-dungeon.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/tiny-dungeon.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/tiny-dungeon/8c4f705db0-1674742412/sample.png",
-      "url_fingerprint": "d94037ce0f5c"
+      "url_fingerprint": "22bc62c06e6f",
+      "download_sha256": "c109438ab06f65fd80f9b2686a4cf9c7c11dc64444b47333ec71d602f8bb5fc7",
+      "download_bytes": 98530
     },
     {
       "id": "kenney/roguelike-rpg-pack",
@@ -170,9 +182,11 @@
       ],
       "approx_assets": 1700,
       "official_page": "https://kenney.nl/assets/roguelike-rpg-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/roguelike-rpg-pack/12c03cd78b-1677697420/kenney_roguelike-rpg-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/roguelike-rpg-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/roguelike-rpg-pack/6b88b8d663-1677697411/sample1.png",
-      "url_fingerprint": "d0e444b4b407"
+      "url_fingerprint": "ac28eca6be16",
+      "download_sha256": "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b",
+      "download_bytes": 715373
     },
     {
       "id": "kenney/roguelike-modern-city",
@@ -194,9 +208,11 @@
       ],
       "approx_assets": 1036,
       "official_page": "https://kenney.nl/assets/roguelike-modern-city",
-      "download_url": "https://kenney.nl/media/pages/assets/roguelike-modern-city/0ff3dfff2b-1677694743/kenney_roguelike-modern-city.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/roguelike-modern-city.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/roguelike-modern-city/69c121b8ae-1677694738/sample.png",
-      "url_fingerprint": "37b1fd43e283"
+      "url_fingerprint": "64c560626003",
+      "download_sha256": "2a3f36b1bc3a3d1cb4b9da051c493d163c493fe54adc66e78e76b3fb4abcfc56",
+      "download_bytes": 519937
     },
     {
       "id": "kenney/space-shooter-extension",
@@ -217,9 +233,11 @@
       ],
       "approx_assets": 270,
       "official_page": "https://kenney.nl/assets/space-shooter-extension",
-      "download_url": "https://kenney.nl/media/pages/assets/space-shooter-extension/d0bd70032c-1677693518/kenney_space-shooter-extension.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/space-shooter-extension.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/space-shooter-extension/9187f6d608-1677693514/sample.png",
-      "url_fingerprint": "a922d4249537"
+      "url_fingerprint": "6d42b615e592",
+      "download_sha256": "77efd54b343bbd123af8cc7f534446706731b9cf5a34f38d8fcc54e7245f9c91",
+      "download_bytes": 2840182
     },
     {
       "id": "kenney/simple-space",
@@ -239,9 +257,11 @@
       ],
       "approx_assets": 48,
       "official_page": "https://kenney.nl/assets/simple-space",
-      "download_url": "https://kenney.nl/media/pages/assets/simple-space/b9b0968a6b-1677578143/kenney_simple-space.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/simple-space.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/simple-space/489b432d65-1677578140/sample.png",
-      "url_fingerprint": "57c9c147564c"
+      "url_fingerprint": "5a5a99598dc9",
+      "download_sha256": "a599dc29e9f9718844cc93eb02db34b19553903edb2e79a59d8fc067e6775bac",
+      "download_bytes": 318846
     },
     {
       "id": "kenney/shape-characters",
@@ -261,9 +281,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/shape-characters",
-      "download_url": "https://kenney.nl/media/pages/assets/shape-characters/c016420b08-1698339465/kenney_shape-characters.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/shape-characters.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/shape-characters/f7aa93d6d0-1698339460/sample.png",
-      "url_fingerprint": "4759bbf74ce9"
+      "url_fingerprint": "5414661417ea",
+      "download_sha256": "6d56877922af39e0ac9153c057c9cff1654973567514a32ae86454e37a2dfb93",
+      "download_bytes": 546442
     },
     {
       "id": "kenney/puzzle-pack-2",
@@ -283,9 +305,11 @@
       ],
       "approx_assets": 795,
       "official_page": "https://kenney.nl/assets/puzzle-pack-2",
-      "download_url": "https://kenney.nl/media/pages/assets/puzzle-pack-2/2b69820372-1677667476/kenney_puzzle-pack-2.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/puzzle-pack-2.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/puzzle-pack-2/8b9c51463a-1677667469/sample1.png",
-      "url_fingerprint": "4a1892cb4aaf"
+      "url_fingerprint": "afadceb36557",
+      "download_sha256": "f1c4c33621007bbddc0df6cbccbc1992a9cf519b803d79f91a4fae8dcb26e277",
+      "download_bytes": 3966359
     },
     {
       "id": "kenney/particle-pack",
@@ -305,9 +329,11 @@
       ],
       "approx_assets": 80,
       "official_page": "https://kenney.nl/assets/particle-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/particle-pack/f8fe0f8cb8-1677578741/kenney_particle-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/particle-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/particle-pack/d50c7fc9b6-1677578655/preview.png",
-      "url_fingerprint": "cfaff7ad77a0"
+      "url_fingerprint": "4468aefd7ad3",
+      "download_sha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "download_bytes": 15001764
     },
     {
       "id": "kenney/ui-pack",
@@ -327,9 +353,11 @@
       ],
       "approx_assets": 400,
       "official_page": "https://kenney.nl/assets/ui-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/ui-pack/f651646eab-1718203990/kenney_ui-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/ui-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/ui-pack/249266460a-1718203984/sample.png",
-      "url_fingerprint": "1284dbb2b4b4"
+      "url_fingerprint": "9f58ad2fa660",
+      "download_sha256": "a8a14a234911eb648c062622915c93e79e94e97cb7f9f375a70f6617f1174318",
+      "download_bytes": 1229750
     },
     {
       "id": "kenney/ui-pack-rpg-expansion",
@@ -350,9 +378,11 @@
       ],
       "approx_assets": 200,
       "official_page": "https://kenney.nl/assets/ui-pack-rpg-expansion",
-      "download_url": "https://kenney.nl/media/pages/assets/ui-pack-rpg-expansion/7ec4a46657-1677661824/kenney_ui-pack-rpg-expansion.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/ui-pack-rpg-expansion.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/ui-pack-rpg-expansion/3cbd16d800-1677661820/sample.png",
-      "url_fingerprint": "0b343915acac"
+      "url_fingerprint": "d96f194b2712",
+      "download_sha256": "c69c30c09d74df542842e4ec811735b6d260cd6c9e2ee261d7b894d259a6adb4",
+      "download_bytes": 214394
     },
     {
       "id": "kenney/game-icons",
@@ -371,9 +401,11 @@
       ],
       "approx_assets": 200,
       "official_page": "https://kenney.nl/assets/game-icons",
-      "download_url": "https://kenney.nl/media/pages/assets/game-icons/1ebf9c14af-1677661579/kenney_game-icons.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/game-icons.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/game-icons/349f36a54d-1677661575/preview.png",
-      "url_fingerprint": "17620c73b845"
+      "url_fingerprint": "e0f1c8161c51",
+      "download_sha256": "7a86d8d58e0b851e22004b3c70bf90b003632bbf9ac633424daa3bb17d9e7e4e",
+      "download_bytes": 1045980
     },
     {
       "id": "kenney/voxel-pack",
@@ -393,9 +425,11 @@
       ],
       "approx_assets": 350,
       "official_page": "https://kenney.nl/assets/voxel-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/voxel-pack/a3a73d0ff7-1677662501/kenney_voxel-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/voxel-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/voxel-pack/52a25234a4-1677662495/sample_2d.png",
-      "url_fingerprint": "1ef9f543bae8"
+      "url_fingerprint": "6e80b4a4762e",
+      "download_sha256": "667c05e3f6d95718aaef888c7fc06f7137ba5dede95f4574deb17d4436257958",
+      "download_bytes": 1267464
     },
     {
       "id": "kenney/mini-dungeon",
@@ -416,9 +450,11 @@
       ],
       "approx_assets": 80,
       "official_page": "https://kenney.nl/assets/mini-dungeon",
-      "download_url": "https://kenney.nl/media/pages/assets/mini-dungeon/6cd72dc849-1785314274/kenney_mini-dungeon.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/mini-dungeon.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/mini-dungeon/5b23e91c6e-1785314288/sample.png",
-      "url_fingerprint": "69e92f0e51c9"
+      "url_fingerprint": "fef309836587",
+      "download_sha256": "19c4648680cb1d2e8836cade96cbf9781c0c1f45fbc6d2ce41cee8239a3ec4d8",
+      "download_bytes": 1796820
     },
     {
       "id": "kenney/survival-kit",
@@ -438,9 +474,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/survival-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/survival-kit/4065a8185b-1712149243/kenney_survival-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/survival-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/survival-kit/4c1d761236-1712149236/sample.png",
-      "url_fingerprint": "dd6cbe4f986f"
+      "url_fingerprint": "db8c11c35b58",
+      "download_sha256": "c3586341b5932c87eb43d75d915434f47daed168b17ed36a03e8ca9977c7443e",
+      "download_bytes": 1948174
     },
     {
       "id": "kenney/animal-pack",
@@ -459,9 +497,11 @@
       ],
       "approx_assets": 80,
       "official_page": "https://kenney.nl/assets/animal-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/animal-pack/480cf9f223-1677669996/kenney_animal-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/animal-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/animal-pack/3562615d13-1677669990/preview.png",
-      "url_fingerprint": "b78a96a75241"
+      "url_fingerprint": "61fb1fe588ca",
+      "download_sha256": "0bc2c14992bc5156dcb0af06d61553c68a0fc3ec6ff6aa9781f9ed1b7120b8a9",
+      "download_bytes": 2607374
     },
     {
       "id": "kenney/nature-kit",
@@ -483,9 +523,11 @@
       ],
       "approx_assets": 330,
       "official_page": "https://kenney.nl/assets/nature-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/nature-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/nature-kit/656a90532f-1677698896/sample.png",
-      "url_fingerprint": "e1603874e3fb"
+      "url_fingerprint": "a3669f1fbabb",
+      "download_sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d",
+      "download_bytes": 10537521
     },
     {
       "id": "kenney/city-kit-suburban",
@@ -506,9 +548,11 @@
       ],
       "approx_assets": 40,
       "official_page": "https://kenney.nl/assets/city-kit-suburban",
-      "download_url": "https://kenney.nl/media/pages/assets/city-kit-suburban/2c871b7af2-1745479373/kenney_city-kit-suburban_20.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/city-kit-suburban.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/city-kit-suburban/8c3d4e93a3-1745479402/sample.png",
-      "url_fingerprint": "6a623990598f"
+      "url_fingerprint": "6e65775b60b3",
+      "download_sha256": "5869c35cf30b1c87bdb2d197b6d325eebadd2ef08ea27f04797e8e08d77a9a39",
+      "download_bytes": 3038740
     },
     {
       "id": "kenney/city-kit-commercial",
@@ -530,9 +574,11 @@
       ],
       "approx_assets": 50,
       "official_page": "https://kenney.nl/assets/city-kit-commercial",
-      "download_url": "https://kenney.nl/media/pages/assets/city-kit-commercial/a742d900eb-1753115042/kenney_city-kit-commercial_2.1.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/city-kit-commercial.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/city-kit-commercial/ca60ea54ef-1747481474/sample.png",
-      "url_fingerprint": "502f0596b07b"
+      "url_fingerprint": "1856c8aed7b1",
+      "download_sha256": "f8b09b081c2bb88bcc126e2dec1cb40fd0dad7e7e591b6c26aaefe96fb35276b",
+      "download_bytes": 4096974
     },
     {
       "id": "kenney/modular-buildings",
@@ -553,9 +599,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/modular-buildings",
-      "download_url": "https://kenney.nl/media/pages/assets/modular-buildings/3253b4219a-1707397411/kenney_modular-buildings.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/modular-buildings.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/modular-buildings/cbda060603-1707397438/sample.png",
-      "url_fingerprint": "8df1dfcc8017"
+      "url_fingerprint": "8b054a2de875",
+      "download_sha256": "47e1614686b4c0fe55190e88b22ff2b8b10935edf61f37f478a9b6a99477edc6",
+      "download_bytes": 1825490
     },
     {
       "id": "kenney/space-kit",
@@ -575,9 +623,11 @@
       ],
       "approx_assets": 150,
       "official_page": "https://kenney.nl/assets/space-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/space-kit/20874c75ac-1677698978/kenney_space-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/space-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/space-kit/28e67de6d9-1677698968/sample.png",
-      "url_fingerprint": "caf093017970"
+      "url_fingerprint": "689d0837cf1b",
+      "download_sha256": "d5d7cdf2635ed5a43a9187deaf409b6f47484e402321128341d3c3698e9ef4d9",
+      "download_bytes": 6677531
     },
     {
       "id": "kenney/platformer-kit",
@@ -597,9 +647,11 @@
       ],
       "approx_assets": 150,
       "official_page": "https://kenney.nl/assets/platformer-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/platformer-kit/1585cf62b4-1775122253/kenney_platformer-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/platformer-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/platformer-kit/12fa6cafde-1775122247/sample.png",
-      "url_fingerprint": "883c5eec584e"
+      "url_fingerprint": "bc990808f37f",
+      "download_sha256": "899605d237367688c6b42e41fff2206c0fb8d626163158294556353f7baa7c1b",
+      "download_bytes": 4640135
     },
     {
       "id": "kenney/fantasy-town-kit",
@@ -620,9 +672,11 @@
       ],
       "approx_assets": 160,
       "official_page": "https://kenney.nl/assets/fantasy-town-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/fantasy-town-kit/efe948d309-1754222374/kenney_fantasy-town-kit_2.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/fantasy-town-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/fantasy-town-kit/c13eafebab-1754222363/sample.png",
-      "url_fingerprint": "7726e6f54ebd"
+      "url_fingerprint": "bd357b479f06",
+      "download_sha256": "1a7530c09f4d2fa2cdee259876f089334f8b1f27fa86a0c4f54ef86cdd8676ef",
+      "download_bytes": 3854691
     },
     {
       "id": "kenney/medieval-rts",
@@ -643,9 +697,11 @@
       ],
       "approx_assets": 120,
       "official_page": "https://kenney.nl/assets/medieval-rts",
-      "download_url": "https://kenney.nl/media/pages/assets/medieval-rts/0863f2c62a-1677693589/kenney_medieval-rts.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/medieval-rts.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/medieval-rts/fdf8b5d6e5-1677693585/sample.png",
-      "url_fingerprint": "f6182279b5e0"
+      "url_fingerprint": "7cce2e160410",
+      "download_sha256": "f8217b5e8688dbb248736284678b8d4f31cfe43b399df4a7d0cf5f7c534764e8",
+      "download_bytes": 1831847
     },
     {
       "id": "kenney/pirate-pack",
@@ -665,9 +721,11 @@
       ],
       "approx_assets": 190,
       "official_page": "https://kenney.nl/assets/pirate-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/pirate-pack/8574474ce6-1677579020/kenney_pirate-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/pirate-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/pirate-pack/872e1ae7d4-1677579015/sample.png",
-      "url_fingerprint": "5924c3c3886e"
+      "url_fingerprint": "6423ac6dd6c0",
+      "download_sha256": "91a0a43446910357e38b877971a94c06e6b3d9d28c035e51c107a1731e84f76a",
+      "download_bytes": 2586559
     },
     {
       "id": "kenney/racing-pack",
@@ -687,9 +745,11 @@
       ],
       "approx_assets": 420,
       "official_page": "https://kenney.nl/assets/racing-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/racing-pack/c4cd68480a-1677662443/kenney_racing-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/racing-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/racing-pack/a747dc19d4-1677662439/sample.png",
-      "url_fingerprint": "b81e04aa4059"
+      "url_fingerprint": "4233880fc30f",
+      "download_sha256": "a5e5252082e2bcbac177402d3bde3aa161fd81aeb246a36a1ec39255d1f30480",
+      "download_bytes": 1380632
     },
     {
       "id": "kenney/rolling-ball-assets",
@@ -709,9 +769,11 @@
       ],
       "approx_assets": 60,
       "official_page": "https://kenney.nl/assets/rolling-ball-assets",
-      "download_url": "https://kenney.nl/media/pages/assets/rolling-ball-assets/26fead26a1-1677495701/kenney_rolling-ball-assets.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/rolling-ball-assets.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/rolling-ball-assets/41181d8cea-1677495687/sample.png",
-      "url_fingerprint": "4b6748f28f46"
+      "url_fingerprint": "1467538c14a9",
+      "download_sha256": "21e4045c6dbff7ac92d56049429cc3f165115c503f3dd32de2a9eef3a20214d2",
+      "download_bytes": 365679
     },
     {
       "id": "kenney/interface-sounds",
@@ -731,9 +793,11 @@
       ],
       "approx_assets": 50,
       "official_page": "https://kenney.nl/assets/interface-sounds",
-      "download_url": "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/interface-sounds.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/interface-sounds/428fc5f14c-1677589445/preview_interface.png",
-      "url_fingerprint": "784377a87f83"
+      "url_fingerprint": "8941d681027f",
+      "download_sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "download_bytes": 834536
     },
     {
       "id": "kenney/impact-sounds",
@@ -754,9 +818,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/impact-sounds",
-      "download_url": "https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/impact-sounds.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/impact-sounds/37d145475f-1677589720/audio_impact.png",
-      "url_fingerprint": "459999b782e2"
+      "url_fingerprint": "f42045757132",
+      "download_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "download_bytes": 800850
     },
     {
       "id": "kenney/sci-fi-sounds",
@@ -777,9 +843,11 @@
       ],
       "approx_assets": 40,
       "official_page": "https://kenney.nl/assets/sci-fi-sounds",
-      "download_url": "https://kenney.nl/media/pages/assets/sci-fi-sounds/6b296f9ecf-1677589334/kenney_sci-fi-sounds.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/sci-fi-sounds.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/sci-fi-sounds/112ea5fed7-1677589328/audiopreview_scifi.png",
-      "url_fingerprint": "1e0181b4451c"
+      "url_fingerprint": "ec0d6d06cbb5",
+      "download_sha256": "119340f351a5098ad814f78719438c0da355a9ce8a4c8a3af6a8d48aa3d49e04",
+      "download_bytes": 5875104
     },
     {
       "id": "kenney/rpg-audio",
@@ -800,9 +868,11 @@
       ],
       "approx_assets": 50,
       "official_page": "https://kenney.nl/assets/rpg-audio",
-      "download_url": "https://kenney.nl/media/pages/assets/rpg-audio/8e99002d76-1677590336/kenney_rpg-audio.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/rpg-audio.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/rpg-audio/ce8569f2f8-1677590326/preview-4.png",
-      "url_fingerprint": "70443bb57690"
+      "url_fingerprint": "451609ea3ca3",
+      "download_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "download_bytes": 964837
     },
     {
       "id": "kenney/casino-audio",
@@ -822,9 +892,11 @@
       ],
       "approx_assets": 50,
       "official_page": "https://kenney.nl/assets/casino-audio",
-      "download_url": "https://kenney.nl/media/pages/assets/casino-audio/2472606a04-1721639069/kenney_casino-audio.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/casino-audio.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/casino-audio/225669dbea-1677590184/preview-2.png",
-      "url_fingerprint": "9eaf5a8510dd"
+      "url_fingerprint": "26e4cfbead67",
+      "download_sha256": "f36250766ac5bc378c13708ddf12a23a8e54a3251f8d482c7536e51b5dbafa18",
+      "download_bytes": 876839
     },
     {
       "id": "kenney/digital-audio",
@@ -845,9 +917,11 @@
       ],
       "approx_assets": 60,
       "official_page": "https://kenney.nl/assets/digital-audio",
-      "download_url": "https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/digital-audio.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/digital-audio/f240714ae3-1677590256/preview-3.png",
-      "url_fingerprint": "54c67c4ef9e0"
+      "url_fingerprint": "d20feb7621b3",
+      "download_sha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "download_bytes": 990367
     },
     {
       "id": "kenney/voiceover-pack",
@@ -867,9 +941,11 @@
       ],
       "approx_assets": 90,
       "official_page": "https://kenney.nl/assets/voiceover-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/voiceover-pack/3f7f168698-1677589897/kenney_voiceover-pack.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/voiceover-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/voiceover-pack/c0acda5198-1677589880/preview-1.png",
-      "url_fingerprint": "946366fa822c"
+      "url_fingerprint": "868810533afb",
+      "download_sha256": "a5194df2f05f7ec439a8d4c1a7c20ba12ffe700d363a0733ae6fa826846af458",
+      "download_bytes": 1851632
     },
     {
       "id": "kenney/music-jingles",
@@ -889,9 +965,11 @@
       ],
       "approx_assets": 85,
       "official_page": "https://kenney.nl/assets/music-jingles",
-      "download_url": "https://kenney.nl/media/pages/assets/music-jingles/f37e530b9e-1677590399/kenney_music-jingles.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/music-jingles.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/music-jingles/ef8668e122-1677590390/preview-5.png",
-      "url_fingerprint": "ff9d57c471c3"
+      "url_fingerprint": "b0a11116ee73",
+      "download_sha256": "b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8",
+      "download_bytes": 1239525
     },
     {
       "id": "kenney/isometric-miniature-prototype",
@@ -912,9 +990,11 @@
       ],
       "approx_assets": 60,
       "official_page": "https://kenney.nl/assets/isometric-miniature-prototype",
-      "download_url": "https://kenney.nl/media/pages/assets/isometric-miniature-prototype/8c46fe34a0-1674932174/kenney_isometric-miniature-prototype.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/isometric-miniature-prototype.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/isometric-miniature-prototype/a3dd150426-1674932123/sample.png",
-      "url_fingerprint": "f68b4701b55d"
+      "url_fingerprint": "95e56621afab",
+      "download_sha256": "8f35b991d0bad7ebad586c74522a8285cd33b2ef68b78429b0c9d254d22757a5",
+      "download_bytes": 3538637
     },
     {
       "id": "kenney/new-platformer-pack",
@@ -935,9 +1015,11 @@
       ],
       "approx_assets": 440,
       "official_page": "https://kenney.nl/assets/new-platformer-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/new-platformer-pack/1896103897-1764756702/kenney_new-platformer-pack-1.1.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/new-platformer-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/new-platformer-pack/85e6d78737-1746559490/sample-a.png",
-      "url_fingerprint": "d94a8b30d8d1"
+      "url_fingerprint": "8bb34e695bf0",
+      "download_sha256": "553b907f3f0e505ab65f56f245ccaff3123c8fe3f3a0dfce9373b996bfc18cc2",
+      "download_bytes": 3276507
     },
     {
       "id": "kenney/desert-shooter-pack",
@@ -958,9 +1040,11 @@
       ],
       "approx_assets": 500,
       "official_page": "https://kenney.nl/assets/desert-shooter-pack",
-      "download_url": "https://kenney.nl/media/pages/assets/desert-shooter-pack/ca69c66653-1758814247/kenney_desert-shooter-pack_1.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/desert-shooter-pack.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/desert-shooter-pack/a6ead20778-1758814237/sample-a.png",
-      "url_fingerprint": "2b26a5259c4b"
+      "url_fingerprint": "979fa843b265",
+      "download_sha256": "132a1ab621291a7497ec542ee9054d9fae809270a6983409c4f7eae3904cc566",
+      "download_bytes": 566081
     },
     {
       "id": "kenney/light-masks",
@@ -980,9 +1064,11 @@
       ],
       "approx_assets": 150,
       "official_page": "https://kenney.nl/assets/light-masks",
-      "download_url": "https://kenney.nl/media/pages/assets/light-masks/6530e254f9-1775631687/kenney_light-masks-1.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/light-masks.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/light-masks/718ab296a1-1775631590/preview.png",
-      "url_fingerprint": "521170e4e4db"
+      "url_fingerprint": "4d24a9eb4d52",
+      "download_sha256": "e1238694d7e49046e42d67f2975be0217861c7cc9bc358383a8e5e583645004f",
+      "download_bytes": 15017378
     },
     {
       "id": "kenney/mobile-controls",
@@ -1002,9 +1088,11 @@
       ],
       "approx_assets": 900,
       "official_page": "https://kenney.nl/assets/mobile-controls",
-      "download_url": "https://kenney.nl/media/pages/assets/mobile-controls/0d047b3be4-1754738457/mobile-controls-1.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/mobile-controls.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/mobile-controls/616d64eeba-1754738447/sample.png",
-      "url_fingerprint": "0a8bdcc726b7"
+      "url_fingerprint": "4165f3c921c3",
+      "download_sha256": "7331c648651858fb3186a8c76e0e360e4d3ea71cfec9b502eb5cbb04a02e192b",
+      "download_bytes": 3146863
     },
     {
       "id": "kenney/input-prompts",
@@ -1025,9 +1113,11 @@
       ],
       "approx_assets": 1500,
       "official_page": "https://kenney.nl/assets/input-prompts",
-      "download_url": "https://kenney.nl/media/pages/assets/input-prompts/8de120163f-1783763952/kenney_input-prompts_1.5.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/input-prompts.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/input-prompts/521ca9b941-1744026983/preview-xbox-series.png",
-      "url_fingerprint": "4115b9ae7b58"
+      "url_fingerprint": "0580893291ec",
+      "download_sha256": "ac2fcf599080b0f3ba2d174c9474db6df1a0e96ff0662580e2da79a122ab78a1",
+      "download_bytes": 5070075
     },
     {
       "id": "kenney/cube-pets",
@@ -1047,9 +1137,11 @@
       ],
       "approx_assets": 24,
       "official_page": "https://kenney.nl/assets/cube-pets",
-      "download_url": "https://kenney.nl/media/pages/assets/cube-pets/44e58e945f-1774520254/kenney_cube-pets_1.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/cube-pets.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/cube-pets/c97e02d815-1774520248/preview.png",
-      "url_fingerprint": "27b13b66c789"
+      "url_fingerprint": "92cd978f0253",
+      "download_sha256": "b3bdc99a2ec92c687b875718c5d01e9231d2711ed0e2845f295b474bb42a1283",
+      "download_bytes": 2812444
     },
     {
       "id": "kenney/graveyard-kit",
@@ -1070,9 +1162,11 @@
       ],
       "approx_assets": 90,
       "official_page": "https://kenney.nl/assets/graveyard-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/graveyard-kit/ba8d4b4517-1760691807/kenney_graveyard-kit_5.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/graveyard-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/graveyard-kit/9f3be82eb6-1760691801/sample.png",
-      "url_fingerprint": "d8d51473400f"
+      "url_fingerprint": "a0cc58aca7dc",
+      "download_sha256": "1a93613f2e5675f3310acf49ec9ef13ae7adeb756ac3b205bfb6cc9311a81062",
+      "download_bytes": 3623408
     },
     {
       "id": "kenney/modular-dungeon-kit",
@@ -1092,9 +1186,11 @@
       ],
       "approx_assets": 40,
       "official_page": "https://kenney.nl/assets/modular-dungeon-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/modular-dungeon-kit/7bed87605b-1771926065/kenney_modular-dungeon-kit_1.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/modular-dungeon-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/modular-dungeon-kit/fe4b7d1cba-1771926047/sample.png",
-      "url_fingerprint": "6bfc7390e201"
+      "url_fingerprint": "77658ce782cd",
+      "download_sha256": "dd0aa6776db8912283cdca60161dee6a8839bbda3558eba2ea501419eb5b4623",
+      "download_bytes": 6886434
     },
     {
       "id": "kenney/factory-kit",
@@ -1114,9 +1210,11 @@
       ],
       "approx_assets": 140,
       "official_page": "https://kenney.nl/assets/factory-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/factory-kit/edaac9d4f6-1777639602/kenney_factory-kit_3.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/factory-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/factory-kit/7e1e831724-1777639590/sample.png",
-      "url_fingerprint": "7ed896acbb6b"
+      "url_fingerprint": "a5f7265bba98",
+      "download_sha256": "7e31fb2308e90304672bd15cd18fa9d9f02c03731a8cbc57a8e3e1c181dfb0a7",
+      "download_bytes": 4511890
     },
     {
       "id": "kenney/car-kit",
@@ -1135,9 +1233,11 @@
       ],
       "approx_assets": 45,
       "official_page": "https://kenney.nl/assets/car-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/car-kit/1a312ec241-1775131960/kenney_car-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/car-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/car-kit/81f9d77bc7-1775131953/preview.png",
-      "url_fingerprint": "4fbd7ccc37c3"
+      "url_fingerprint": "229158def96d",
+      "download_sha256": "fac7dacac5c7874348cf19729af3ef205f3d366493edaf0a827d93f4fdf3d0c4",
+      "download_bytes": 4814237
     },
     {
       "id": "kenney/modular-space-kit",
@@ -1158,9 +1258,11 @@
       ],
       "approx_assets": 40,
       "official_page": "https://kenney.nl/assets/modular-space-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/modular-space-kit/8261428a47-1771146076/kenney_modular-space-kit_1.0.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/modular-space-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/modular-space-kit/0d6aef3da9-1771146082/sample.png",
-      "url_fingerprint": "8bee9e465e21"
+      "url_fingerprint": "253d37c0c40e",
+      "download_sha256": "f394f7fd9eaf29c9de7e090e55b69926f699841af33b0b116f5cc0088de8a4dc",
+      "download_bytes": 6966606
     },
     {
       "id": "kenney/holiday-kit",
@@ -1180,9 +1282,11 @@
       ],
       "approx_assets": 100,
       "official_page": "https://kenney.nl/assets/holiday-kit",
-      "download_url": "https://kenney.nl/media/pages/assets/holiday-kit/3976a6496a-1733923970/kenney_holiday-kit.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/holiday-kit.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/holiday-kit/2e8f59c1ab-1733923964/sample.png",
-      "url_fingerprint": "b94eff6c608a"
+      "url_fingerprint": "5d0c37bfaf49",
+      "download_sha256": "fde4d514d7297388d98058e8933ff614e071886f7ce57f9aea4b00d7698dd769",
+      "download_bytes": 4482244
     },
     {
       "id": "kenney/voiceover-pack-fighter",
@@ -1203,9 +1307,11 @@
       ],
       "approx_assets": 45,
       "official_page": "https://kenney.nl/assets/voiceover-pack-fighter",
-      "download_url": "https://kenney.nl/media/pages/assets/voiceover-pack-fighter/6ceb77c6f1-1677589837/kenney_voiceover-pack-fighter.zip",
+      "download_url": "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/voiceover-pack-fighter.zip",
       "thumbnail_url": "https://kenney.nl/media/pages/assets/voiceover-pack-fighter/3ba8f3be6e-1677589824/preview.png",
-      "url_fingerprint": "f47594fe4d4a"
+      "url_fingerprint": "cf78dfc0f7f9",
+      "download_sha256": "368ac0711e59521aff965a833e22e2b5218c397cf8b059ce3cb72e8d13219ee2",
+      "download_bytes": 1265449
     }
   ]
 }

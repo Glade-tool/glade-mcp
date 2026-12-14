@@ -38,15 +38,41 @@ def test_kenney_catalog_loads_in_mcp_package():
     assert len(catalog["packs"]) >= 5
 
 
-def test_kenney_fetch_refuses_while_downloads_are_suspended():
-    """kenney.nl's catalog URLs redirect to HTML pages (2026-11): fetch must
-    not hand one to the editor, which would try to unzip a web page."""
-    from gladekit_mcp.asset_pipeline.providers.kenney import KenneyProvider, _load_catalog
+def _one_pack_catalog(download_url):
+    return {
+        "license": "CC0-1.0",
+        "attribution_recommended": "Kenney.nl",
+        "packs": [
+            {
+                "id": "kenney/tiny-town",
+                "slug": "tiny-town",
+                "name": "Tiny Town",
+                "asset_type": "sprite_2d",
+                "official_page": "https://kenney.nl/assets/tiny-town",
+                "download_url": download_url,
+            }
+        ],
+    }
 
-    pack = _load_catalog()["packs"][0]
+
+def test_kenney_fetch_refuses_a_url_off_the_mirror(monkeypatch):
+    """kenney.nl's old zip URLs redirect to HTML pages (2026-11): fetch must
+    not hand one to the editor, which would try to unzip a web page."""
+    from gladekit_mcp.asset_pipeline.providers import kenney as kenney_mod
+
+    old = "https://kenney.nl/media/pages/assets/tiny-town/a415fbeb49-1735736916/kenney_tiny-town.zip"
+    monkeypatch.setattr(kenney_mod, "_load_catalog", lambda: _one_pack_catalog(old))
     with pytest.raises(ValueError, match="Kenney downloads are unavailable") as exc:
-        KenneyProvider().fetch(pack["id"])
-    assert pack["official_page"] in str(exc.value)
+        kenney_mod.KenneyProvider().fetch("kenney/tiny-town")
+    assert "https://kenney.nl/assets/tiny-town" in str(exc.value)
+
+
+def test_kenney_fetch_serves_a_mirrored_pack(monkeypatch):
+    from gladekit_mcp.asset_pipeline.providers import kenney as kenney_mod
+
+    url = kenney_mod.MIRROR_URL_PREFIX + "tiny-town.zip"
+    monkeypatch.setattr(kenney_mod, "_load_catalog", lambda: _one_pack_catalog(url))
+    assert kenney_mod.KenneyProvider().fetch("kenney/tiny-town").download_url == url
 
 
 def test_orchestrator_search_runs_locally():
