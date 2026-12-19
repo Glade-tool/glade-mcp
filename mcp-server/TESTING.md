@@ -422,13 +422,13 @@ If you want to test the HTTP transport (instead of stdio):
 **Terminal:**
 
 ```bash
-gladekit-mcp --transport http --port 8766
+gladekit-mcp --transport http --port 8767
 ```
 
 **Check health:**
 
 ```bash
-curl http://127.0.0.1:8766/health
+curl http://127.0.0.1:8767/health
 ```
 
 **Expected result:**
@@ -440,7 +440,7 @@ curl http://127.0.0.1:8766/health
 **Security check:**
 
 ```bash
-curl -H "Host: evil.com" http://127.0.0.1:8766/health
+curl -H "Host: evil.com" http://127.0.0.1:8767/health
 ```
 
 **Expected result:**

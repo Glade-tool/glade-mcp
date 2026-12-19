@@ -23,6 +23,7 @@ because nothing here was watching it.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -81,4 +82,19 @@ def test_unity_bridge_package_version_matches_pyproject():
         f"Drift: pyproject.toml version is {pyproject_version} but "
         f"unity-bridge/package.json version is {unity_version}. These ship in "
         f"lockstep; bump both when releasing."
+    )
+
+
+def test_min_bridge_version_matches_pyproject():
+    """`MIN_BRIDGE_VERSION` is what the server tells users to install, and the
+    upgrade instruction pins `#v{MIN_BRIDGE_VERSION}`. Its comment says "bump
+    in lockstep with unity-bridge/package.json" and CONTRIBUTING.md said a test
+    enforced that, but none did. Read by source so the check needs no import."""
+    src = (MCP_SERVER_ROOT / "src" / "gladekit_mcp" / "bridge_version.py").read_text(encoding="utf-8")
+    match = re.search(r'^MIN_BRIDGE_VERSION\s*=\s*"([^"]+)"', src, re.MULTILINE)
+    assert match, "MIN_BRIDGE_VERSION assignment not found in bridge_version.py"
+    pyproject_version = _pyproject_version()
+    assert match.group(1) == pyproject_version, (
+        f"Drift: pyproject.toml version is {pyproject_version} but "
+        f"MIN_BRIDGE_VERSION is {match.group(1)}. Bump it with the release."
     )

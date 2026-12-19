@@ -1,21 +1,11 @@
 # GladeKit MCP Bridge — Tests
 
-Phase 2 test coverage for the Godot bridge. Tests are written for
+Tests for the Godot bridge, written for
 [GUT (Godot Unit Test)](https://github.com/bitwes/Gut) v9+.
 
 ## Layout
 
-```
-tests/
-├── unit/                  # Pure logic — no editor / scene tree access required
-│   ├── test_tool_utils.gd
-│   └── test_tool_registry.gd
-├── integration/           # Requires a running Godot editor and edited scene
-│   ├── test_scene_node_tools.gd
-│   ├── test_script_tools.gd
-│   └── test_hot_reload.gd
-└── README.md
-```
+`unit/` holds pure-logic tests that need no editor or scene tree; `integration/` needs a running Godot editor with an edited scene. The files in each are the inventory.
 
 ## Running tests
 
@@ -72,8 +62,7 @@ Integration tests under `tests/integration/` require an editor session
 godot --editor --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/integration/ -gexit
 ```
 
-CI wiring is deferred to Phase 4 / Phase 5 per the
-[Godot support phase plan](../../docs/designs/godot-support.md).
+CI does not run these tests yet.
 
 ## Integration tests + GUT's runner
 
@@ -112,8 +101,7 @@ verify.
 
 ## Coverage
 
-Per [docs/designs/godot-support.md](../../docs/designs/godot-support.md)
-Phase 2 exit criteria each tool implementation has at minimum:
+Each tool implementation has at minimum:
 
 - **Happy path** — successful execution returns `success: true` and the
   expected response payload shape.

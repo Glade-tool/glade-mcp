@@ -22,7 +22,7 @@ Run all of these before pushing — the OSS Release workflow runs the same suite
 uv sync --extra dev          # required first; ruff lives in the dev extra
 uv run ruff check .          # lint
 uv run ruff format --check . # formatting
-uv run pytest -q             # full test suite (234+ tests, ~100 seconds)
+uv run pytest -q             # full test suite
 ```
 
 All four must pass. `ruff format --check .` is non-mutating; if it reports drift, run `uv run ruff format .` to fix it, then re-run.
@@ -54,11 +54,11 @@ public class MyTool : ITool
 }
 ```
 
-**2. Python schema** (`mcp-server/src/gladekit_mcp/schemas/unity/<category>.py`):
+**2. Python schema** (`mcp-server/src/gladekit_mcp/tools/<category>.py`):
 
 Add an entry to the category's tool list following the existing OpenAI function-calling format. Keep descriptions precise — the AI reads them to decide when to call the tool.
 
-Tools are auto-discovered via reflection at startup — no manual registration needed beyond those two files.
+**3. Registration**: add a `Register(new MyTool());` line to the matching `unity-bridge/Editor/Tools/Registrars/<Category>Tools.cs`. Registration is explicit, and `tests/test_registry_unity.py` fails on a tool class that is never registered.
 
 ### Adding a Godot tool
 
@@ -132,7 +132,7 @@ If your change requires a new bridge version (e.g. you added a tool the schema p
 - `mcp-server/src/gladekit_mcp/godot_bridge_version.py` `MIN_GODOT_BRIDGE_VERSION` (Godot)
 - `mcp-server/src/gladekit_mcp/bridge_version.py` `MIN_BRIDGE_VERSION` (Unity)
 
-`tests/test_godot_version_lockstep.py` enforces the Godot lockstep at pre-push time. The Unity lockstep is enforced by the matching tests in the same directory.
+`tests/test_godot_version_lockstep.py` enforces the Godot lockstep at pre-push time. `tests/test_version_lockstep.py` enforces the Unity lockstep, `MIN_BRIDGE_VERSION` included.
 
 ## Code style
 
@@ -144,7 +144,7 @@ If your change requires a new bridge version (e.g. you added a tool the schema p
 ## Testing
 
 - Unit tests live in `tests/` and use `pytest` + `pytest-asyncio`. Most Unity tests mock the HTTP bridge; Godot tests mock the WebSocket bridge so neither editor needs to be running.
-- Schema-vs-bridge parity is enforced by `tests/test_registry.py` (Unity) and `tests/test_registry_godot.py` (Godot). Adding a tool without updating both sides will fail the parity test.
+- Schema-vs-bridge parity is enforced by `tests/test_registry_unity.py` (Unity) and `tests/test_registry_godot.py` (Godot). Adding a tool without updating both sides will fail the parity test.
 - The `eval/` directory contains a Claude-based evaluation harness with category-tagged prompts. New tools that change the agent's behavior should add at least one eval case.
 
 ## Reporting issues
