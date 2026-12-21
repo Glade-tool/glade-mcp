@@ -1067,8 +1067,8 @@ TOOLS: List[Dict] = [
                 "system exists) — and self-frees on hit or after lifetime; and a SHOOTER added "
                 "as a CHILD of the target (it can't replace the player's existing controller "
                 "script) that spawns a projectile on the input_action, respecting cooldown. The "
-                "shooter is parented to the 'player'-group node by default (or shooter_path, or "
-                "the scene root). Registers input_action (default 'shoot') bound to key (default "
+                "shooter is parented to shooter_path, else to the 'player'-group node; with "
+                "neither it refuses rather than guess. Registers input_action (default 'shoot') bound to key (default "
                 "'mouse_left' — click to shoot). 2D aims at the mouse by default; 3D aims along "
                 "the shooter's forward (-Z). Projectiles join the 'projectiles' group. Pair with "
                 "create_particles_2d/3d for an impact burst. After it runs, call save_scene."
@@ -1084,8 +1084,8 @@ TOOLS: List[Dict] = [
                     "shooter_path": {
                         "type": "string",
                         "description": (
-                            "Node the Shooter is parented to. Default: the 'player'-group node if one "
-                            "exists, else the scene root."
+                            "Node the Shooter is parented to. Default: the 'player'-group node. "
+                            "If nothing is in that group, pass this or the call is refused."
                         ),
                     },
                     "name": {

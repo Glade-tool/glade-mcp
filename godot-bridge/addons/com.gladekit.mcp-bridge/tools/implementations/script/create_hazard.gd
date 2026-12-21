@@ -168,7 +168,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "(which respawns the player or ends the game) — so create_game_manager FIRST or contact does nothing. "
 		+ "Place more by calling this again (the script is reused) or by duplicate_game_object. Replace the "
 		+ "Placeholder Polygon2D with real art, and pair it with create_screen_shake for a hit that feels like "
-		+ "one. Then call save_scene.",
+		+ "one. Then call save_scene."
+		+ ToolUtils.missing_group_note(root, "player", "the hazard never detects the player at runtime and touching it does nothing"),
 		{
 			"created_script": script_path,
 			"node": ToolUtils.node_relative_path(area),

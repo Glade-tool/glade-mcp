@@ -69,7 +69,8 @@ func test_registry_contains_all_mvp_tools() -> void:
 	# (3) = 114. Confirmed by a real engine boot reporting
 	# "v0.7.12, 114 tools registered".
 	# get_session_summary (1, v0.7.13) = 115.
-	assert_eq(registry.get_tool_count(), 115, "Catalog should register exactly 115 tools")
+	# set_node_groups (1, v0.7.15) = 116.
+	assert_eq(registry.get_tool_count(), 116, "Catalog should register exactly 116 tools")
 
 	# Critical names that must be present for the schema-mock layer to wire
 	# up correctly. Failing here means a registration line went missing.
@@ -81,7 +82,7 @@ func test_registry_contains_all_mvp_tools() -> void:
 		"create_parallax_2d", "create_moving_platform",
 		"delete_node", "rename_node", "duplicate_node",
 		"set_node_parent", "set_node_transform", "set_node_transform_batch",
-		"arrange_nodes", "snap_to_ground", "set_node_resource",
+		"arrange_nodes", "snap_to_ground", "set_node_resource", "set_node_groups",
 		# Phase 2 — Script
 		"create_script", "modify_script", "get_script_content", "find_scripts",
 		"find_references", "find_scene_usages", "check_script_errors",

@@ -203,7 +203,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "VERBATIM and built a CanvasLayer overlay with a styled ProgressBar + 'current / max' readout. At runtime it "
 		+ "finds the '%s' member's Health child (create_health), seeds the bar from max_health, and follows its " % target_group
 		+ "damaged/healed signals so the bar tracks HP live. Add create_health to that entity FIRST or the bar hides "
-		+ "itself. Place a boss bar by calling again with a different target_group. Then call save_scene.",
+		+ "itself. Place a boss bar by calling again with a different target_group. Then call save_scene."
+		+ ToolUtils.missing_group_note(root, target_group, "the bar finds no Health to follow at runtime and hides itself"),
 		{
 			"created_script": script_path,
 			"health_bar": ToolUtils.node_relative_path(layer),

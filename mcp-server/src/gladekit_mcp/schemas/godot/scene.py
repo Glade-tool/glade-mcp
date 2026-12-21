@@ -1,5 +1,5 @@
 """
-Godot scene/hierarchy tools — Node creation, lookup, transforms (20 tools).
+Godot scene/hierarchy tools — Node creation, lookup, transforms, groups (23 tools).
 
 Godot's scene model differs from Unity's GameObject+Component model:
 each scene is a tree of Nodes (Node3D, CharacterBody3D, Sprite2D, ...);
@@ -989,6 +989,44 @@ TOOLS: List[Dict] = [
                     },
                 },
                 "required": ["node_path", "property", "value"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "set_node_groups",
+            "description": (
+                "Add a node to Godot groups and/or remove it from groups; groups not named "
+                "are left alone. Joins are persistent (save_scene writes them into the .tscn), "
+                "like the editor's Node > Groups dock. Groups are how Godot code finds nodes "
+                "at runtime: create_collectible, create_hazard, create_enemy_2d/3d, "
+                "create_game_manager and create_health_bar all find the player through the "
+                "'player' group, so a player that create_2d_controller or "
+                "create_third_person_controller did not make must join it here or those "
+                "features silently do nothing. Use this, never a script that calls "
+                "add_to_group: attach_script_to_node REPLACES a node's existing script. Read "
+                "a node's groups with get_node_info; list members with find_nodes(group=...)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "node_path": {
+                        "type": "string",
+                        "description": "Target node in the edited scene, e.g. 'Player' or 'World/Player'.",
+                    },
+                    "add": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Groups to join, e.g. ['player'].",
+                    },
+                    "remove": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Groups to leave.",
+                    },
+                },
+                "required": ["node_path"],
             },
         },
     },

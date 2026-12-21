@@ -244,7 +244,7 @@ func execute(args: Dictionary) -> Dictionary:
 	# A node already in the "game_manager" group means a manager exists — refuse
 	# to add a second (two HUDs / two score counters fight each other). Walk the
 	# edited subtree directly; the editor's edited scene isn't part of get_tree().
-	var existing := _find_in_group(root, _GROUP)
+	var existing := ToolUtils.find_in_group(root, _GROUP)
 	if existing != null:
 		return ToolUtils.error_with_solutions(
 			"A GameManager already exists in this scene (node '%s')" % existing.name,
@@ -306,7 +306,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "Lives=%d, %s. Gameplay code reaches it via the 'game_manager' group: " % [starting_lives, win_note]
 		+ "add_score(1) on a pickup, lose_life() on a hit, win() at a goal. Add pickups with create_collectible and "
 		+ "dangers with create_hazard (both already call this manager). Your remaining step is to call save_scene."
-		+ warning,
+		+ warning
+		+ ToolUtils.missing_group_note(root, "player", "losing a life cannot respawn the player at runtime"),
 		{
 			"created_script": script_path,
 			"manager": ToolUtils.node_relative_path(manager),
@@ -375,15 +376,3 @@ func _write_file(path: String, content: String) -> String:
 	f.store_string(content)
 	f.close()
 	return ""
-
-
-# Group lookup that works before the edited scene is inside the live SceneTree
-# (the editor's edited scene isn't part of get_tree()). Walks the node subtree.
-func _find_in_group(root: Node, group: String) -> Node:
-	if root.is_in_group(group):
-		return root
-	for child in root.get_children():
-		var found := _find_in_group(child, group)
-		if found != null:
-			return found
-	return null

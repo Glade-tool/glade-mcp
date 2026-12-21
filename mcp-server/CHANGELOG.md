@@ -4,6 +4,16 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- **Godot `set_node_groups` (Godot bridge addon, unreleased; 115 → 116 tools).** Adds a node to groups and/or removes it from groups, leaving other groups alone. Joins are persistent, so `save_scene` writes them into the `.tscn`. Groups are how the gameplay scaffolders find each other at runtime: `create_collectible`, `create_hazard`, `create_enemy_2d` / `create_enemy_3d`, `create_game_manager`'s respawn and `create_health_bar` all look for the `player` group. Only `create_2d_controller` and `create_third_person_controller` ever put a node in it, so on a project with its own player, pickups never collected, hazards and enemies ignored the player, and the health bar hid itself, while every tool reported success. Nothing could fix that from a client: `groups` is not a node property, and a script calling `add_to_group` lands through `attach_script_to_node`, which replaces the node's existing script. In two December eval runs the model took that route and deleted the player's controller.
+
+### Fixed
+
+- **Godot scaffolders say when the group they depend on is empty (Godot bridge addon, unreleased).** The six scaffolders above (plus `create_projectile`, for its `target_group`) now end their success message with a warning when no node in the scene is in the group their script needs, and name the fix: `set_node_groups(node_path="Player", add=["player"])`, guessing the player from a node named `Player` or the scene's only non-enemy CharacterBody. `create_health`'s "no target" error points at the same call.
+- **`set_node_property` with `property: "groups"` names `set_node_groups`** instead of suggesting the property nearest by spelling.
+- **`create_projectile` no longer puts the Shooter on the scene root when it cannot find the player.** With no `shooter_path` and nothing in the `player` group it now refuses, as `create_health` does, and names both fixes (`shooter_path`, or `set_node_groups`). The root fallback fired from the scene origin, and removing the stray Shooter needed a delete the turn did not always have.
+
 ### Changed
 
 - **HTTP transport default port is now `8767` (was `8766`).** `8766` is the Godot bridge's port, so `gladekit-mcp --transport http` could not bind while a Godot editor was open. stdio, the default transport, is unaffected. Existing HTTP clients pointing at `http://127.0.0.1:8766/mcp` should update the URL or pass `--port 8766` explicitly.

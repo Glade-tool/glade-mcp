@@ -139,13 +139,13 @@ func execute(args: Dictionary) -> Dictionary:
 		if target == null:
 			return ToolUtils.error("target_path '%s' not found" % target_path)
 	else:
-		target = _find_in_group(root, "player")
+		target = ToolUtils.find_in_group(root, "player")
 		if target == null:
 			return ToolUtils.error_with_solutions(
 				"No target_path given and no node is in the 'player' group",
 				[
 					"Pass target_path to the node that should have health (an enemy, a destructible, the player)",
-					"Or put the player in the 'player' group (create_2d_controller / create_third_person_controller do this)",
+					"Or put the player in the 'player' group first: set_node_groups(node_path=<the player>, add=[\"player\"])",
 				]
 			)
 
@@ -231,18 +231,6 @@ func execute(args: Dictionary) -> Dictionary:
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────
-
-# Recursive search of the edited scene for a node in `group` (the live tree's
-# get_first_node_in_group doesn't see the edited scene, which isn't in /root).
-func _find_in_group(node: Node, group: String) -> Node:
-	if node.is_in_group(group):
-		return node
-	for child in node.get_children():
-		var found := _find_in_group(child, group)
-		if found != null:
-			return found
-	return null
-
 
 func _write_file(path: String, content: String) -> String:
 	var f := FileAccess.open(path, FileAccess.WRITE)

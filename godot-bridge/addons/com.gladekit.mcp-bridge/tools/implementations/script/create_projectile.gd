@@ -39,7 +39,9 @@ extends "res://addons/com.gladekit.mcp-bridge/tools/i_tool.gd"
 # Args:
 #   space:         "2d" | "3d". Default: inferred from the open scene's root.
 #   shooter_path:  node the Shooter is parented to. Default: the "player"-group
-#                  node if one exists, else the scene root.
+#                  node. With neither, the call is refused: a Shooter on the
+#                  scene root fires from the origin, and removing it needs a
+#                  delete the turn may not have.
 #   name:          Shooter node name. Default "Shooter".
 #   input_action:  action that fires. Default "shoot".
 #   key:           binding for the action — "mouse_left" (default), "mouse_right",
@@ -381,7 +383,7 @@ func execute(args: Dictionary) -> Dictionary:
 	if node_name.is_empty():
 		node_name = "Shooter"
 
-	# Parent the Shooter to the player by default (or to the given node, or root).
+	# Parent the Shooter to the given node, else to the player.
 	var shooter_path: String = ToolUtils.parse_string_arg(args, "shooter_path")
 	var parent: Node
 	if not shooter_path.is_empty():
@@ -389,9 +391,21 @@ func execute(args: Dictionary) -> Dictionary:
 		if parent == null:
 			return ToolUtils.error("shooter_path '%s' not found" % shooter_path)
 	else:
-		parent = _find_in_group(root, "player")
+		parent = ToolUtils.find_in_group(root, "player")
 		if parent == null:
-			parent = root
+			var guess := ToolUtils.likely_player(root)
+			var guess_path := "<the player>"
+			if guess != null:
+				guess_path = ToolUtils.node_relative_path(guess)
+				if guess_path.is_empty():
+					guess_path = "."
+			return ToolUtils.error_with_solutions(
+				"No shooter_path given and no node is in the 'player' group",
+				[
+					"Pass shooter_path=\"%s\" (the node that should shoot)" % guess_path,
+					"Or put the player in the 'player' group first: set_node_groups(node_path=\"%s\", add=[\"player\"])" % guess_path,
+				]
+			)
 
 	# A Node2D shooter belongs on a 2D host; a Node3D on a 3D host. Guard against a
 	# 3D projectile request hanging off a 2D parent and vice-versa.
@@ -494,7 +508,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "else freeing it), and self-frees on hit or after lifetime; and a Shooter child node that spawns one on the "
 		+ "'%s' action (bound to %s), aimed '%s'. Place more turrets by calling again or duplicate_node the Shooter. " % [input_action, key, aim]
 		+ "Pair with create_health on the targets for real HP, and create_particles_%s for an impact burst. Then call save_scene." % space
-		+ warning,
+		+ warning
+		+ ToolUtils.missing_group_note(root, target_group, "a projectile damages nothing it hits until its targets join that group"),
 		{
 			"created_scripts": [projectile_path, shooter_script_path],
 			"shooter": ToolUtils.node_relative_path(shooter),
@@ -509,18 +524,6 @@ func execute(args: Dictionary) -> Dictionary:
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────
-
-# Recursive search of the edited scene for a node in `group` (the live tree's
-# get_first_node_in_group doesn't see the edited scene, which isn't in /root).
-func _find_in_group(node: Node, group: String) -> Node:
-	if node.is_in_group(group):
-		return node
-	for child in node.get_children():
-		var found := _find_in_group(child, group)
-		if found != null:
-			return found
-	return null
-
 
 # Define (or leave intact) the fire action, binding either a mouse button
 # ("mouse_left"/"mouse_right"/"mouse_middle") or a physical keyboard key. Returns

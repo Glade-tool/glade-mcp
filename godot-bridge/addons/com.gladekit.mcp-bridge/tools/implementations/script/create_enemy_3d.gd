@@ -499,8 +499,9 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "NOTE: create_game_manager is 2D-only, so in a pure-3D scene scoring/lives stay inert until a node joins the "
 		+ "'game_manager' group exposing add_score/lose_life — the movement + stomp/contact logic works regardless. "
 		+ "Place more by calling this again (the script is reused) or by duplicate_node. Replace the Mesh with real "
-		+ "art, and ensure the player is in the 'player' group. Then call save_scene."
-		+ warning,
+		+ "art. Then call save_scene."
+		+ warning
+		+ ToolUtils.missing_group_note(root, "player", "the enemy cannot find the player at runtime: it never chases, hurts or gets stomped by it"),
 		payload
 	)
 

@@ -392,7 +392,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "create_game_manager FIRST or contact does nothing. Place more by calling this again (the script is reused) "
 		+ "or by duplicate_node. Replace the Placeholder Polygon2D with a Sprite2D/AnimatedSprite2D for real art, and "
 		+ "pair it with create_screen_shake for a stomp that feels like one. Then call save_scene."
-		+ warning,
+		+ warning
+		+ ToolUtils.missing_group_note(root, "player", "the enemy cannot find the player at runtime: it never chases, hurts or gets stomped by it"),
 		{
 			"created_script": script_path,
 			"node": ToolUtils.node_relative_path(enemy),

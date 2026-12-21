@@ -704,6 +704,59 @@ static func node_relative_path(node: Node) -> String:
 	return "/".join(parts)
 
 
+# The first node under `node` (itself included, depth-first) that is in `group`,
+# or null. Works in the editor, where get_tree().get_first_node_in_group would
+# also search the editor's own nodes.
+static func find_in_group(node: Node, group: String) -> Node:
+	if node == null:
+		return null
+	if node.is_in_group(group):
+		return node
+	for child in node.get_children():
+		var found := find_in_group(child, group)
+		if found != null:
+			return found
+	return null
+
+
+# The scaffolders' runtime scripts find their partners by group: pickups, hazards
+# and enemies look for the "player" group, the health bar for its target_group.
+# When nothing in the scene is in that group the script finds nothing and does
+# nothing, while the tool that wrote it reported success. Returns a warning to
+# append to the success message, naming the likely node and the call that fixes
+# it, or "" when some node is already in the group.
+#
+#   effect: what goes wrong, e.g. "the pickup never detects the player at runtime"
+static func missing_group_note(root: Node, group: String, effect: String) -> String:
+	if root == null or find_in_group(root, group) != null:
+		return ""
+	var call := "set_node_groups with node_path set to each node that belongs in it and add=[\"%s\"]" % group
+	if group == "player":
+		var candidate := likely_player(root)
+		if candidate != null:
+			var path := node_relative_path(candidate)
+			call = "set_node_groups(node_path=\"%s\", add=[\"player\"])" % (path if not path.is_empty() else ".")
+	return " WARNING: no node in this scene is in the '%s' group, so %s. Call %s." % [group, effect, call]
+
+
+# Best guess at the player when nothing is in the "player" group: a node named
+# "Player" (any case), else the scene's only CharacterBody2D/3D that is not an
+# enemy (create_enemy_* makes CharacterBodies too, and runs this right after).
+# Null when there is no single obvious answer, so the caller asks rather than
+# guesses.
+static func likely_player(root: Node) -> Node:
+	var bodies: Array = []
+	var stack: Array = [root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if String(n.name).to_lower() == "player":
+			return n
+		if (n is CharacterBody2D or n is CharacterBody3D) and not n.is_in_group("enemies"):
+			bodies.append(n)
+		stack.append_array(n.get_children())
+	return bodies[0] if bodies.size() == 1 else null
+
+
 # Apply each name->value in `props` to `node`, returning the names of any the
 # node's script does NOT declare as a property — values that silently no-op'd.
 # An empty result means everything landed.

@@ -176,7 +176,8 @@ func execute(args: Dictionary) -> Dictionary:
 		+ "player touch and frees itself — so create_game_manager FIRST or the pickup vanishes without scoring. "
 		+ "Place more by calling this again (the script is reused) or by duplicate_game_object. Replace the "
 		+ "Placeholder Polygon2D with a Sprite2D/AnimatedSprite2D for real art. Then call save_scene."
-		+ warning,
+		+ warning
+		+ ToolUtils.missing_group_note(root, "player", "the pickup never detects the player at runtime and is never collected"),
 		{
 			"created_script": script_path,
 			"node": ToolUtils.node_relative_path(area),

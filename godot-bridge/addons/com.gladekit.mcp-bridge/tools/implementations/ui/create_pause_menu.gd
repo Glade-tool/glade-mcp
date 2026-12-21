@@ -99,7 +99,7 @@ func execute(args: Dictionary) -> Dictionary:
 		)
 
 	# One overlay per scene — a second would fight over get_tree().paused.
-	var existing := _find_in_group(root, _GROUP)
+	var existing := ToolUtils.find_in_group(root, _GROUP)
 	if existing != null:
 		return ToolUtils.error_with_solutions(
 			"A pause menu already exists in this scene (node '%s')" % existing.name,
@@ -237,15 +237,3 @@ func _write_file(file_path: String, content: String) -> String:
 	f.store_string(content)
 	f.close()
 	return ""
-
-
-# Group lookup that works before the edited scene is inside the live SceneTree
-# (the editor's edited scene isn't part of get_tree()). Walks the node subtree.
-func _find_in_group(node: Node, group: String) -> Node:
-	if node.is_in_group(group):
-		return node
-	for child in node.get_children():
-		var found := _find_in_group(child, group)
-		if found != null:
-			return found
-	return null

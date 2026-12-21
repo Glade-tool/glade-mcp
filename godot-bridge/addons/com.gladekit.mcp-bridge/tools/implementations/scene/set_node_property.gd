@@ -69,6 +69,15 @@ func execute(args: Dictionary) -> Dictionary:
 			]
 		)
 
+	# Group membership is not a property (Node has no "groups" in its property
+	# list), and models reach for it here first. Name the tool that does it
+	# rather than the nearest property by spelling.
+	if property == "groups":
+		return ToolUtils.error_with_solutions(
+			"Group membership is not a node property",
+			["Use set_node_groups(node_path=\"%s\", add=[...], remove=[...])" % node_path]
+		)
+
 	var prop_info: Dictionary = _find_settable_property(node, property)
 	if prop_info.is_empty():
 		return ToolUtils.error_with_solutions(

@@ -37,6 +37,9 @@ const ArrangeNodesTool      = preload("res://addons/com.gladekit.mcp-bridge/tool
 const SnapToGroundTool      = preload("res://addons/com.gladekit.mcp-bridge/tools/implementations/scene/snap_to_ground.gd")
 const SetNodeResourceTool   = preload("res://addons/com.gladekit.mcp-bridge/tools/implementations/scene/set_node_resource.gd")
 const SetNodePropertyTool   = preload("res://addons/com.gladekit.mcp-bridge/tools/implementations/scene/set_node_property.gd")
+# Group membership: the gameplay scaffolders find the player by the "player"
+# group, and nothing else could put a user's own node in it.
+const SetNodeGroupsTool     = preload("res://addons/com.gladekit.mcp-bridge/tools/implementations/scene/set_node_groups.gd")
 
 # ── Script tools (Phase 2) ─────────────────────────────────────────────────
 const CreateScriptTool       = preload("res://addons/com.gladekit.mcp-bridge/tools/implementations/script/create_script.gd")
@@ -340,6 +343,7 @@ func _register_all() -> void:
 	register_tool(SnapToGroundTool.new())
 	register_tool(SetNodeResourceTool.new())
 	register_tool(SetNodePropertyTool.new())
+	register_tool(SetNodeGroupsTool.new())
 	# Script (14)
 	register_tool(CreateScriptTool.new())
 	register_tool(ModifyScriptTool.new())
