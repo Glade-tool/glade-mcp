@@ -39,10 +39,20 @@ namespace GladeAgenticAI.Services
             new Dictionary<string, AllowedHosts>(StringComparer.OrdinalIgnoreCase)
             {
                 {
+                    // kenney.nl stopped serving direct zip links (each download
+                    // is now a per-click signed link that needs a browser
+                    // session), so the CC0 packs are mirrored to GladeKit's own
+                    // bucket and both catalogs point there. Exact host only:
+                    // that bucket, not S3 at large.
                     "kenney",
                     new AllowedHosts
                     {
-                        Exact = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "kenney.nl", "www.kenney.nl" },
+                        Exact = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                        {
+                            "kenney.nl",
+                            "www.kenney.nl",
+                            "gladekit-downloads-prod.s3.amazonaws.com",
+                        },
                         Suffixes = new List<string>(),
                     }
                 },

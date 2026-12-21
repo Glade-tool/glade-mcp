@@ -75,6 +75,30 @@ def test_kenney_fetch_serves_a_mirrored_pack(monkeypatch):
     assert kenney_mod.KenneyProvider().fetch("kenney/tiny-town").download_url == url
 
 
+_BRIDGE_KENNEY_ENTRIES = {
+    # path from the repo root -> pattern capturing the kenney provider's exact hosts
+    "unity-bridge/Editor/Services/AssetPipelineGuard.cs": r'"kenney",\s*new AllowedHosts\s*\{(.*?)Suffixes',
+    "godot-bridge/addons/com.gladekit.mcp-bridge/services/asset_pipeline_guard.gd": r'"kenney":\s*\{(.*?)\}',
+}
+
+
+@pytest.mark.parametrize("rel_path", sorted(_BRIDGE_KENNEY_ENTRIES))
+def test_both_bridges_allow_the_kenney_mirror_host(rel_path):
+    """Each bridge re-checks the download host before it imports. When the
+    catalog moved to the mirror (2026-12) neither allowlist did, so the bridge
+    refused every pack this server had just resolved."""
+    import re
+    from urllib.parse import urlsplit
+
+    from gladekit_mcp.asset_pipeline.providers import kenney as kenney_mod
+
+    host = urlsplit(kenney_mod.MIRROR_URL_PREFIX).hostname
+    source = (Path(__file__).resolve().parents[2] / rel_path).read_text(encoding="utf-8")
+    entry = re.search(_BRIDGE_KENNEY_ENTRIES[rel_path], source, re.DOTALL)
+    assert entry, f"could not find the kenney allowlist entry in {rel_path}"
+    assert f'"{host}"' in entry.group(1), f"{rel_path} does not allow the Kenney mirror host {host}"
+
+
 def test_orchestrator_search_runs_locally():
     from gladekit_mcp.asset_pipeline import AssetSpec, AssetType, search
 

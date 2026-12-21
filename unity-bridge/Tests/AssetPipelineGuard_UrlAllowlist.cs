@@ -39,6 +39,34 @@ namespace GladeAgenticAI.Tests
                 "https://KENNEY.NL/media/pages/assets/x.zip"));
         }
 
+        [Test]
+        public void Allows_KenneyMirrorUrl_OnKenneyCandidate()
+        {
+            // The catalogs point every Kenney pack at GladeKit's mirror
+            // (kenney.nl no longer serves direct zip links), so refusing it
+            // here fails every import.
+            Assert.IsTrue(AssetPipelineGuard.IsResolvedUrlHostAllowed(
+                "kenney/pixel-platformer",
+                "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/pixel-platformer.zip"));
+        }
+
+        [Test]
+        public void Rejects_OtherS3Bucket_OnKenneyCandidate()
+        {
+            // Only GladeKit's own bucket is trusted, not S3 as a whole.
+            Assert.IsFalse(AssetPipelineGuard.IsResolvedUrlHostAllowed(
+                "kenney/tiny-town",
+                "https://someone-else.s3.amazonaws.com/assets/kenney/tiny-town.zip"));
+        }
+
+        [Test]
+        public void Rejects_KenneyMirrorHost_OnOtherProvider()
+        {
+            Assert.IsFalse(AssetPipelineGuard.IsResolvedUrlHostAllowed(
+                "meshy/abc",
+                "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/x.zip"));
+        }
+
         // ── The attack the third layer exists to stop ───────────────────────────
 
         [Test]

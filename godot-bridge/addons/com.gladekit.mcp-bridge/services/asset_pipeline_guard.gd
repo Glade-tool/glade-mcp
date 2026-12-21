@@ -25,8 +25,12 @@ const SETTING_DISABLE := "gladekit/asset_pipeline_disabled"
 # (each beginning with '.') trust an entire subdomain tree of a vendor we
 # already trust at the apex — used when a vendor rotates CDN hostnames.
 const _ALLOWED := {
+	# kenney.nl stopped serving direct zip links (each download is now a
+	# per-click signed link that needs a browser session), so the CC0 packs are
+	# mirrored to GladeKit's own bucket and both catalogs point there. Exact
+	# host only: that bucket, not S3 at large.
 	"kenney": {
-		"exact": ["kenney.nl", "www.kenney.nl"],
+		"exact": ["kenney.nl", "www.kenney.nl", "gladekit-downloads-prod.s3.amazonaws.com"],
 		"suffixes": [],
 	},
 	"meshy": {

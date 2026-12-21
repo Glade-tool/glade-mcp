@@ -22,6 +22,15 @@ func test_kenney_www_host_allowed() -> void:
 		"", "www.kenney.nl should be allowed")
 
 
+func test_kenney_mirror_host_allowed() -> void:
+	# The catalogs point every Kenney pack at GladeKit's mirror (kenney.nl no
+	# longer serves direct zip links), so refusing it here fails every import.
+	assert_eq(
+		AssetPipelineGuard.describe_url_host_rejection("kenney/pixel-platformer",
+			"https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/pixel-platformer.zip"),
+		"", "the Kenney mirror bucket should be allowed for the kenney provider")
+
+
 func test_meshy_subdomain_suffix_allowed() -> void:
 	# Meshy rotates CDN hostnames; we trust the whole *.meshy.ai subtree.
 	assert_eq(
@@ -68,6 +77,19 @@ func test_lookalike_host_suffix_not_confused() -> void:
 	var reason := AssetPipelineGuard.describe_url_host_rejection(
 		"kenney/x", "https://notkenney.nl/a.zip")
 	assert_string_contains(reason, "allowlist", "a look-alike host must not satisfy an exact-match allow entry")
+
+
+func test_other_s3_bucket_rejected_for_kenney() -> void:
+	# Only GladeKit's own bucket is trusted, not S3 as a whole.
+	var reason := AssetPipelineGuard.describe_url_host_rejection(
+		"kenney/x", "https://someone-else.s3.amazonaws.com/assets/kenney/x.zip")
+	assert_string_contains(reason, "allowlist", "another S3 bucket must not satisfy the mirror entry")
+
+
+func test_kenney_mirror_host_not_allowed_for_other_providers() -> void:
+	var reason := AssetPipelineGuard.describe_url_host_rejection(
+		"meshy/x", "https://gladekit-downloads-prod.s3.amazonaws.com/assets/kenney/x.zip")
+	assert_string_contains(reason, "allowlist", "the mirror host is trusted for kenney only")
 
 
 # ── Enable/disable toggle ──────────────────────────────────────────────────

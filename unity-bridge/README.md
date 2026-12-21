@@ -30,7 +30,7 @@ https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge
 Pin to a release tag to make future updates explicit:
 
 ```
-https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge#v0.7.23
+https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge#v0.7.24
 ```
 
 The bridge starts automatically. **Window > GladeKit MCP** shows bridge and

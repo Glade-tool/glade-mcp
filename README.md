@@ -4,7 +4,7 @@ Connect Cursor, Claude Code, Windsurf, Claude Desktop, and other AI clients dire
 
 **Unity (2021.3+):** 275 tools across 20 categories, full Unity-aware system prompt, GLADE.md project context, script semantic search, skill calibration, free CC0 asset pipeline, cloud intelligence layer with RAG and cross-session memory.
 
-**Godot (4.3+):** 115 native tools across 17 categories - scene/node, scripts, resources, signals, physics and edit-time spatial queries, 2D (sprites, tilemaps, parallax), audio, particles, animation and AnimationTree, camera, navigation, UI, lighting and WorldEnvironment, runtime, export, and project introspection.
+**Godot (4.3+):** 116 native tools across 17 categories - scene/node, scripts, resources, signals, physics and edit-time spatial queries, 2D (sprites, tilemaps, parallax), audio, particles, animation and AnimationTree, camera, navigation, UI, lighting and WorldEnvironment, runtime, export, and project introspection.
 
 **Both engines:** one-call vetted gameplay scaffolders (controllers, enemies, combat, menus, save system), a verification loop (`look_at_game_view` screenshots, runtime-event observation, playability probes), surgical script editing with true `find_references` / `rename_symbol`, and build/export tools so the agent can ship what it built.
 
@@ -43,7 +43,7 @@ The Unity bridge starts automatically on `localhost:8765`. **Window > GladeKit M
 The Godot bridge starts automatically on `localhost:8766`. You should see a confirmation line in the editor Output panel:
 
 ```
-[GladeKit MCP Bridge] listening on ws://127.0.0.1:8766  (v0.7.14, 115 tools registered, thread-polled at 200Hz)
+[GladeKit MCP Bridge] listening on ws://127.0.0.1:8766  (v0.7.15, 116 tools registered, thread-polled at 200Hz)
 ```
 
 The bridge writes a per-session auth token to `~/.gladekit/godot-bridge-8766.token`; the MCP server picks it up automatically, so a web page can't drive your editor through the local socket.
@@ -230,7 +230,7 @@ Add to `.vscode/mcp.json` in your workspace:
 | Feature              | GladeKit MCP                                                                                                                            | unity-mcp (CoplayDev)                         | godot-mcp (Coding-Solo)                                  |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------- |
 | Engines              | **Unity and Godot**, auto-detected from one server                                                                                      | Unity                                         | Godot                                                    |
-| Tools                | **275 Unity + 115 Godot**, granular                                                                                                     | 48 consolidated (`action` enums)              | 14                                                       |
+| Tools                | **275 Unity + 116 Godot**, granular                                                                                                     | 48 consolidated (`action` enums)              | 14                                                       |
 | Editor link          | Live editor session (HTTP `:8765` / WebSocket `:8766`)                                                                                  | Live editor session                           | Spawns `godot --headless` per call, edits `.tscn` on disk |
 | Gameplay scaffolders | **One-call vetted templates** - controllers, enemies, projectiles, health + HUD, game manager, menus, moving platforms, save system      | None                                          | None                                                     |
 | Verification loop    | **`look_at_game_view`** screenshots, runtime-event stream, playability probe, play-verify heal gate, `compile_scripts`                   | Screenshots, console read, test runner        | `run_project` + raw stdout                               |
@@ -253,7 +253,7 @@ All core features are **free and local**. The cloud intelligence layer is option
 ## Features
 
 <details>
-<summary><strong>275 Unity tools + 115 Godot tools</strong></summary>
+<summary><strong>275 Unity tools + 116 Godot tools</strong></summary>
 
 **Unity (20 categories):** Scene • GameObjects • Scripts • Prefabs • Materials • Lighting • VFX & Audio • Animation • IK • Physics (3D & 2D) • Tilemaps • Camera • UI • Input System • Terrain & NavMesh • Profiler • Gameplay scaffolders • Runtime & diagnostics • Build • Asset pipeline
 
@@ -263,7 +263,7 @@ All 275 tools are dispatchable. Claude Code sees ~90 curated core tools by defau
 
 **9 MCP resources (Unity):** bridge health, project context, project info, scene hierarchy, project scripts, current selection, GLADE.md, session memory, and batch-discipline telemetry.
 
-**Godot (17 categories):** all 115 tools are exposed directly (no core filtering needed), plus the four engine-agnostic meta-tools. Read-only tools carry the MCP `readOnlyHint` annotation so clients can auto-approve them.
+**Godot (17 categories):** all 116 tools are exposed directly (no core filtering needed), plus the four engine-agnostic meta-tools. Read-only tools carry the MCP `readOnlyHint` annotation so clients can auto-approve them.
 
 </details>
 
@@ -609,7 +609,7 @@ Godot bridge (set in your shell *before* launching Godot):
 - Unity caches UPM git packages and never refetches, so an `?path=unity-bridge` install drifts behind `main` over time. Update via Unity → **Window > Package Manager > GladeKit MCP Bridge > Update**, or pin the manifest entry to a specific tag so future updates are explicit:
 
   ```json
-  "com.gladekit.mcp-bridge": "https://github.com/Glade-tool/glade-mcp.git?path=unity-bridge#v0.7.23"
+  "com.gladekit.mcp-bridge": "https://github.com/Glade-tool/glade-mcp.git?path=unity-bridge#v0.7.24"
   ```
 
 - The same warning also appears as a one-shot prefix on the next tool response so you see it in chat. To silence both: add `"GLADEKIT_MCP_SUPPRESS_BRIDGE_WARNING": "1"` to the `env` of your MCP client config. For Godot, replace the addon folder with the latest release zip.
@@ -635,7 +635,7 @@ Godot bridge (set in your shell *before* launching Godot):
 [gladekit_mcp Python process]
     bridge.py -> probes :8765 (Unity, HTTP) and :8766 (Godot, WebSocket), picks the engine
     prompts.py -> system prompt (auto-reads render pipeline, input system, GLADE.md)
-    tools/ -> 275 Unity tool schemas + dispatch      schemas/godot/ -> 115 Godot tool schemas
+    tools/ -> 275 Unity tool schemas + dispatch      schemas/godot/ -> 116 Godot tool schemas
     asset_pipeline/ -> bundled CC0 catalog + URL resolution
     cloud.py -> optional GLADEKIT_API_KEY -> api.gladekit.com
          |                                  |
@@ -644,7 +644,7 @@ Godot bridge (set in your shell *before* launching Godot):
 [Unity Bridge -- C# Editor extension]     [Godot Bridge -- GDScript EditorPlugin]
     unity-bridge/ (UPM package)              godot-bridge/addons/com.gladekit.mcp-bridge/
     UnityBridgeServer.cs -> HttpListener     ws_server.gd -> TCPServer + WebSocketPeer
-    275 ITool implementations                115 tool implementations (main-thread dispatch)
+    275 ITool implementations                116 tool implementations (main-thread dispatch)
     UnityContextGatherer, PlayModeObserver,  context_gatherer, play_session_manager,
     BackupManager, BuildManager              backup_manager, export_manager, bridge_auth
 ```
