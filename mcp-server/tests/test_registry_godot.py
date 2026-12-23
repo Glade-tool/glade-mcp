@@ -24,12 +24,13 @@ import pytest
 
 from gladekit_mcp.schemas.godot import (
     ALL_CATEGORIES,
+    GODOT_DESTRUCTIVE_TOOLS,
     GODOT_READ_ONLY_TOOLS,
     get_category_for_tool,
     get_godot_tool_names,
     get_godot_tool_schemas,
 )
-from gladekit_mcp.tools.registry import _build_tool_list
+from gladekit_mcp.tools.registry import _build_tool_list, _get_godot_mcp_tools
 from tests.sdk_fields import model_field
 
 # Some tools live in the schema catalog (the agent must see them) but are
@@ -257,6 +258,15 @@ def test_read_only_tools_get_readonly_hint_annotation():
         tool = by_name[name]
         assert tool.annotations is not None, f"{name} should carry annotations"
         assert model_field(tool.annotations, "readOnlyHint") is True, f"{name} should have readOnlyHint=True"
+
+
+def test_removal_tools_are_marked_destructive():
+    """Through _get_godot_mcp_tools, the path list_tools uses."""
+    removal = {n for n in get_godot_tool_names() if re.match(r"(delete|destroy|remove|clear|reset)_", n)}
+    assert removal == GODOT_DESTRUCTIVE_TOOLS
+    for tool in _get_godot_mcp_tools():
+        hint = None if tool.annotations is None else model_field(tool.annotations, "destructiveHint")
+        assert (hint is True) == (tool.name in GODOT_DESTRUCTIVE_TOOLS), tool.name
 
 
 def test_mutating_tools_have_no_readonly_hint():

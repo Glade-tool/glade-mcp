@@ -87,6 +87,7 @@ def _current_session_memory() -> list[str]:
 _META_TOOLS = [
     types.Tool(
         name="get_relevant_tools",
+        annotations=types.ToolAnnotations(readOnlyHint=True),
         description=(
             "Given a task description, returns the most relevant tools for that "
             "task — on Unity including extended tools beyond the core listed set. "
@@ -127,6 +128,7 @@ _META_TOOLS = [
     ),
     types.Tool(
         name="recall_session_memories",
+        annotations=types.ToolAnnotations(readOnlyHint=True),
         description=(
             "Retrieve all facts stored with remember_for_session during this session. "
             "Call this to recall project context you captured earlier in the conversation."
@@ -138,6 +140,8 @@ _META_TOOLS = [
     ),
     types.Tool(
         name="batch_execute",
+        # A batch can carry any tool, deletes included.
+        annotations=types.ToolAnnotations(readOnlyHint=False, destructiveHint=True),
         description=(
             "Execute multiple tool calls in a single request to the editor. "
             "Reduces round-trip overhead for multi-step operations like "
@@ -175,6 +179,7 @@ _META_TOOLS = [
     ),
     types.Tool(
         name="search_project_scripts",
+        annotations=types.ToolAnnotations(readOnlyHint=True),
         description=(
             "Semantically search project scripts by relevance to a query. "
             "Returns the top matching scripts ranked by cosine similarity. "

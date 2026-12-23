@@ -4,6 +4,10 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- **Unity tools now say which ones are safe to run.** 24 of the ~90 listed Unity tools carry `readOnlyHint`, so an MCP client can run them without a confirmation prompt. Until now none did, and only Godot tools were labelled. Tools whose job is to delete or remove something carry `destructiveHint` on both engines. The meta-tools are labelled too: `get_relevant_tools`, `recall_session_memories` and `search_project_scripts` as read-only, and `batch_execute` as destructive, because a batch can carry any tool. These are hints for the client. The server enforces nothing new.
+
 ## [0.7.24] - 2026-12-21
 
 ### Added

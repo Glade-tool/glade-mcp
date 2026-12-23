@@ -263,7 +263,9 @@ All 275 tools are dispatchable. Claude Code sees ~90 curated core tools by defau
 
 **9 MCP resources (Unity):** bridge health, project context, project info, scene hierarchy, project scripts, current selection, GLADE.md, session memory, and batch-discipline telemetry.
 
-**Godot (17 categories):** all 116 tools are exposed directly (no core filtering needed), plus the four engine-agnostic meta-tools. Read-only tools carry the MCP `readOnlyHint` annotation so clients can auto-approve them.
+**Godot (17 categories):** all 116 tools are exposed directly (no core filtering needed), plus the four engine-agnostic meta-tools.
+
+**Safety labels (both engines):** read-only tools carry the MCP `readOnlyHint` annotation, so clients can run them without a prompt. Tools that delete or remove something carry `destructiveHint`.
 
 </details>
 

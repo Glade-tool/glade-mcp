@@ -150,6 +150,10 @@ GODOT_READ_ONLY_TOOLS: frozenset = frozenset(
     }
 )
 
+# Stamped with `destructiveHint`. See UNITY_DESTRUCTIVE_TOOLS in
+# tools/__init__.py for what belongs here.
+GODOT_DESTRUCTIVE_TOOLS: frozenset = frozenset({"delete_node"})
+
 
 def get_godot_tool_schemas() -> List[Dict]:
     """Return every Godot tool schema as a flat list (OpenAI function format)."""

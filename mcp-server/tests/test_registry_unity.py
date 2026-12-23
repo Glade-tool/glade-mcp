@@ -27,7 +27,10 @@ from pathlib import Path
 
 import pytest
 
-from gladekit_mcp.tools import get_unity_tool_schemas
+from gladekit_mcp.server import _META_TOOLS
+from gladekit_mcp.tools import UNITY_DESTRUCTIVE_TOOLS, UNITY_READ_ONLY_TOOLS, get_unity_tool_schemas
+from gladekit_mcp.tools.registry import _get_unity_mcp_tools
+from tests.sdk_fields import model_field
 
 # Bridge-registered but deliberately absent from the agent schemas. Empty now
 # that the playability probe is offered to the model (the boot-only mode backs
@@ -195,3 +198,48 @@ def test_exemption_lists_are_current():
             f"{name} is exempted as having no C# implementation, but the bridge now "
             f"implements it — remove it from _LOCALLY_HANDLED_TOOLS."
         )
+
+
+# ── Risk annotations ─────────────────────────────────────────────────────────
+# These go through _get_unity_mcp_tools, the function list_tools calls, rather
+# than passing the sets to _build_tool_list by hand. Unity shipped with no
+# annotations at all because that one call site never passed a set.
+
+
+def _hint(tool, name: str):
+    return None if tool.annotations is None else model_field(tool.annotations, name)
+
+
+def test_risk_sets_name_real_tools_and_do_not_overlap():
+    """A typo would label nothing and pass everywhere else."""
+    unknown = (UNITY_READ_ONLY_TOOLS | UNITY_DESTRUCTIVE_TOOLS) - _schema_names()
+    assert not unknown, f"Risk sets name tools with no schema: {sorted(unknown)}"
+    assert not UNITY_READ_ONLY_TOOLS & UNITY_DESTRUCTIVE_TOOLS
+
+
+def test_listed_tools_carry_their_risk_hints():
+    listed = _get_unity_mcp_tools()
+    for tool in listed:
+        assert (_hint(tool, "readOnlyHint") is True) == (tool.name in UNITY_READ_ONLY_TOOLS), tool.name
+        assert (_hint(tool, "destructiveHint") is True) == (tool.name in UNITY_DESTRUCTIVE_TOOLS), tool.name
+    by_name = {t.name: t for t in listed}
+    assert _hint(by_name["get_scene_hierarchy"], "readOnlyHint") is True
+    assert _hint(by_name["destroy_game_object"], "destructiveHint") is True
+    # Look harmless, are not: these flip bridge state or change the project.
+    for name in ("start_runtime_observation", "stop_runtime_observation", "apply_queued_fix", "set_selection"):
+        assert _hint(by_name[name], "readOnlyHint") is not True, f"{name} must not be marked read-only"
+
+
+def test_tools_named_for_removal_are_marked_destructive():
+    """A new delete_* tool should not depend on someone remembering the set."""
+    removal = {n for n in _schema_names() if re.match(r"(delete|destroy|remove|clear|reset)_", n)}
+    assert removal == UNITY_DESTRUCTIVE_TOOLS
+
+
+def test_meta_tools_carry_risk_hints():
+    by_name = {t.name: t for t in _META_TOOLS}
+    for name in ("get_relevant_tools", "recall_session_memories", "search_project_scripts"):
+        assert _hint(by_name[name], "readOnlyHint") is True, name
+    # A batch can hold any tool, so it must never be auto-approved as a read.
+    assert _hint(by_name["batch_execute"], "readOnlyHint") is False
+    assert _hint(by_name["batch_execute"], "destructiveHint") is True

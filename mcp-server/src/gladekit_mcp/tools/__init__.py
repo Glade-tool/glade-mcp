@@ -93,6 +93,150 @@ ALL_CATEGORIES = [
 if not _ASSET_PIPELINE_DISABLED:
     ALL_CATEGORIES.append((ASSET_PIPELINE_CATEGORY, ASSET_PIPELINE_TOOLS))
 
+# ── Tool risk sets ────────────────────────────────────────────────────────────
+# The registry turns these into MCP annotations. Hints describe; they do not
+# enforce anything, so a wrong entry here is a wrong promise to the client.
+#
+# UNITY_READ_ONLY_TOOLS gets `readOnlyHint`, which lets a client run the call
+# without a confirmation prompt. It mirrors the proxy's READ_ONLY_TOOLS
+# (proxy/app/core/constants.py) for every tool described here, with two
+# deliberate differences, both pinned by proxy/tests/test_read_only_parity.py:
+#   - start_profiler, stop_profiler and enable_frame_debugger are left out. They
+#     change no project file, but they do switch editor state.
+#   - think is added. It only echoes, and the proxy never needed it listed.
+#
+# Leave a tool out when unsure: an unlabelled tool costs a prompt, a wrongly
+# labelled one lets a client change the project without asking.
+UNITY_READ_ONLY_TOOLS: frozenset = frozenset(
+    {
+        # Reasoning / session
+        "think",
+        "request_user_input",
+        "get_session_summary",
+        # Scene & GameObjects
+        "get_scene_hierarchy",
+        "get_gameobject_info",
+        "get_gameobject_components",
+        "get_component_inspector_properties",
+        "get_selection",
+        "find_game_objects",
+        "list_children",
+        "get_prefab_info",
+        "list_scenes_in_build",
+        # Scripts
+        "get_script_content",
+        "find_scripts",
+        "search_scripts",
+        "find_references",
+        "find_component_usages",
+        # Assets & materials
+        "check_asset_exists",
+        "list_assets",
+        "list_materials",
+        "get_material_usage",
+        "find_materials_by_shader",
+        "get_shader_info",
+        "list_available_shaders",
+        # Lighting, rendering & quality
+        "get_light_info",
+        "get_render_settings",
+        "get_lighting_settings",
+        "get_quality_settings",
+        "get_render_pipeline_asset_settings",
+        # Camera, VFX & audio
+        "get_camera_properties",
+        "get_cinemachine_virtual_camera_properties",
+        "get_particle_system_properties",
+        "get_audio_source_properties",
+        # Physics
+        "get_rigidbody_properties",
+        "get_character_controller_properties",
+        "get_collider_properties",
+        "get_collision_matrix",
+        "raycast",
+        "linecast",
+        "overlap_sphere",
+        "overlap_box",
+        "sphere_cast",
+        "box_cast",
+        "get_tilemap_info",
+        # UI
+        "list_ui_hierarchy",
+        "get_ui_element_info",
+        "find_ui_elements_by_type",
+        "check_ui_element_exists",
+        "get_ui_event_handlers",
+        # Animation & IK
+        "get_animation_clip_info",
+        "get_animation_clip_curves",
+        "get_animation_events",
+        "get_sprite_animation_info",
+        "get_animator_controller_info",
+        "get_animator_state_info",
+        "get_animator_transition_info",
+        "get_animator_layer_info",
+        "get_animator_parameter_info",
+        "get_blend_tree_info",
+        "get_ik_target_info",
+        "get_ik_weight",
+        # NavMesh
+        "get_navmesh_areas",
+        "get_navmesh_info",
+        "get_navmesh_bounds",
+        "calculate_navmesh_path",
+        "sample_navmesh_position",
+        # Profiler samples
+        "get_frame_timing",
+        "get_memory_stats",
+        "get_gc_allocations",
+        "get_profiler_counters",
+        "get_frame_debugger_events",
+        # Input
+        "get_input_system_info",
+        "list_legacy_input_axes",
+        # Console, runtime & vision
+        "get_unity_console_logs",
+        "get_runtime_events",
+        "get_play_mode_state",
+        "get_playability_probe_result",
+        "look_at_game_view",
+        # Build status
+        "get_build_info",
+        "get_build_status",
+        # Asset pipeline (search + sidecar listing; import_asset writes)
+        "find_asset",
+        "list_imported_assets",
+    }
+)
+
+# UNITY_DESTRUCTIVE_TOOLS gets `destructiveHint`: tools whose job is to take
+# something out of the project. The MCP spec already assumes an unannotated tool
+# may be destructive, so this only states it outright for clients that act on
+# explicit labels. Tools that can overwrite (modify_script, set_*) stay
+# unlabelled and keep that default.
+UNITY_DESTRUCTIVE_TOOLS: frozenset = frozenset(
+    {
+        "clear_navmesh",
+        "delete_animation_clip",
+        "delete_animator_controller",
+        "delete_asset",
+        "destroy_game_object",
+        "destroy_game_object_batch",
+        "remove_animation_clip_curves",
+        "remove_animation_event",
+        "remove_animator_parameter",
+        "remove_animator_state",
+        "remove_animator_state_machine",
+        "remove_animator_transition",
+        "remove_blend_tree_child",
+        "remove_component",
+        "remove_prefab_child",
+        "remove_prefab_component",
+        "remove_ui_event",
+        "reset_eval_state",
+    }
+)
+
 # Categories always included regardless of request content
 ALWAYS_INCLUDED = {"core", "scene", "scripting"}
 
