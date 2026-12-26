@@ -31,6 +31,12 @@ In Unity, open **Window > Package Manager > + > Add package from git URL...**
 https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge
 ```
 
+Or install it from [OpenUPM](https://openupm.com/packages/com.gladekit.mcp-bridge/). This needs a recent version of [Node.js](https://nodejs.org). Run it in your Unity project folder:
+
+```bash
+npx openupm-cli add com.gladekit.mcp-bridge
+```
+
 The Unity bridge starts automatically on `localhost:8765`. **Window > GladeKit MCP** shows bridge / client status and has one-click **Copy MCP Config** and **Copy Unity AI Gateway Config** buttons.
 
 </details>

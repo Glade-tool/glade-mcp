@@ -33,6 +33,13 @@ Pin to a release tag to make future updates explicit:
 https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge#v0.7.25
 ```
 
+Or install it from [OpenUPM](https://openupm.com/packages/com.gladekit.mcp-bridge/).
+This needs a recent version of [Node.js](https://nodejs.org). Run it in your Unity project folder:
+
+```bash
+npx openupm-cli add com.gladekit.mcp-bridge
+```
+
 The bridge starts automatically. **Window > GladeKit MCP** shows bridge and
 AI-client status, a **Restart** button, a diagnostics ring buffer, and
 one-click **Copy MCP Config** / **Copy Unity AI Gateway Config**.
