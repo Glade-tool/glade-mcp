@@ -210,11 +210,43 @@ jobs:
           cd godot-bridge/addons/com.gladekit.mcp-bridge
           zip -r "/tmp/com.gladekit.mcp-bridge.zip" .
 
+      - name: Publish the addon in asset library layout
+        # The Godot Asset Library installs a commit's whole repository zip, and
+        # the Asset Store takes an uploaded zip. Both need addons/<name>/ at
+        # the top, which this monorepo doesn't have. So every release also
+        # commits just the addon to the godot-addon branch (its hash goes in
+        # the Asset Library form) and builds the same layout as a zip.
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        run: |
+          OUT=/tmp/godot-addon
+          mkdir -p "$OUT/addons"
+          cp -r godot-bridge/addons/com.gladekit.mcp-bridge "$OUT/addons/"
+          cp LICENSE "$OUT/"
+          printf '.godot/\n' > "$OUT/.gitignore"
+          printf '%s\n' '# GladeKit MCP Bridge (Godot addon)' '' \
+            'This branch is generated on each release and holds only the addon.' \
+            'Source, setup guide and issues: https://github.com/Glade-tool/glade-mcp' \
+            > "$OUT/README.md"
+          (cd "$OUT" && zip -qr /tmp/gladekit-mcp-bridge-addons.zip addons)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          export GIT_DIR="$PWD/.git" GIT_INDEX_FILE=/tmp/godot-addon.index
+          PARENT=$(git ls-remote origin refs/heads/godot-addon | cut -f1)
+          if [ -n "$PARENT" ]; then git fetch --depth 1 origin "$PARENT"; fi
+          (cd "$OUT" && git --work-tree="$OUT" add -A .)
+          COMMIT=$(git commit-tree "$(git write-tree)" ${PARENT:+-p "$PARENT"} -m "Godot addon v$VERSION")
+          git push origin "$COMMIT:refs/heads/godot-addon"
+          echo "Asset Library download commit for v$VERSION: \`$COMMIT\`" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           name: "Godot bridge v${{ steps.version.outputs.VERSION }}"
-          files: /tmp/com.gladekit.mcp-bridge.zip
+          files: |
+            /tmp/com.gladekit.mcp-bridge.zip
+            /tmp/gladekit-mcp-bridge-addons.zip
           # The Godot editor has no git-URL package install (that is a Unity
           # UPM feature), so the body must not advertise a `?path=...#tag` URL.
           # Install is the zip below, or copying the addon folder from a
@@ -222,12 +254,13 @@ jobs:
           body: |
             ## Installation
 
-            Requires Godot **4.3+** (GDScript projects; the addon is editor-only and never ships in exported games).
+            Requires Godot **4.4+** (GDScript projects; the addon is editor-only and never ships in exported games).
 
             1. Download `com.gladekit.mcp-bridge.zip` below (the asset under **Assets**, not "Source code").
             2. Extract it. The result is a single `com.gladekit.mcp-bridge/` folder.
             3. Move that folder into your project's `addons/` directory so the final path is `res://addons/com.gladekit.mcp-bridge/plugin.cfg`.
             4. In Godot: *Project → Project Settings → Plugins* → toggle **GladeKit MCP Bridge** on.
+            5. Open the **GladeKit** tab next to the Inspector and click **Configure** beside your AI client.
 
             **From source** (pinned to this release):
             ```bash
