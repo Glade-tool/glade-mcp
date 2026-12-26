@@ -16,7 +16,7 @@ var tool_name: String = ""
 var requires_edit_mode: bool = true
 
 # Optional version gate. Empty = no gate, runs on all supported Godot
-# versions (>= 4.3 since that's our minimum). Set to "4.4" (or higher) for
+# versions (>= 4.4 since that's our minimum). Set to "4.4" (or higher) for
 # tools that depend on APIs introduced in a specific engine version
 # (e.g. ResourceUID handling, only available 4.4+). The bridge refuses
 # dispatch with a structured error on older engines.

@@ -119,7 +119,7 @@ Cursor, Claude Code, Windsurf, and similar) or by the GladeKit desktop app.
 
 ## Requirements
 
-- Godot **4.3** or newer
+- Godot **4.4** or newer
 - Editor mode (the bridge is editor-only and never runs in exported games)
 
 ## Install
@@ -144,6 +144,8 @@ Either way:
    ```
    [GladeKit MCP Bridge] listening on ws://127.0.0.1:8766  (v0.7.15, 116 tools registered, thread-polled at 200Hz)
    ```
+5. Open the **GladeKit** tab next to the Inspector and click **Configure**
+   beside your AI client. The tab also shows whether the client has connected.
 
 The server stops automatically when you disable the plugin or close Godot.
 

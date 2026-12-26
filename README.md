@@ -1,10 +1,12 @@
 # GladeKit MCP
 
+[![GladeKit MCP on Glama](https://glama.ai/mcp/servers/Glade-tool/glade-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Glade-tool/glade-mcp)
+
 Connect Cursor, Claude Code, Windsurf, Claude Desktop, and other AI clients directly to your Unity or Godot editor.
 
 **Unity (2021.3+):** 275 tools across 20 categories, full Unity-aware system prompt, GLADE.md project context, script semantic search, skill calibration, free CC0 asset pipeline, cloud intelligence layer with RAG and cross-session memory.
 
-**Godot (4.3+):** 116 native tools across 17 categories - scene/node, scripts, resources, signals, physics and edit-time spatial queries, 2D (sprites, tilemaps, parallax), audio, particles, animation and AnimationTree, camera, navigation, UI, lighting and WorldEnvironment, runtime, export, and project introspection.
+**Godot (4.4+):** 116 native tools across 17 categories - scene/node, scripts, resources, signals, physics and edit-time spatial queries, 2D (sprites, tilemaps, parallax), audio, particles, animation and AnimationTree, camera, navigation, UI, lighting and WorldEnvironment, runtime, export, and project introspection.
 
 **Both engines:** one-call vetted gameplay scaffolders (controllers, enemies, combat, menus, save system), a verification loop (`look_at_game_view` screenshots, runtime-event observation, playability probes), surgical script editing with true `find_references` / `rename_symbol`, and build/export tools so the agent can ship what it built.
 
@@ -34,11 +36,12 @@ The Unity bridge starts automatically on `localhost:8765`. **Window > GladeKit M
 </details>
 
 <details>
-<summary><strong>Godot (4.3+)</strong></summary>
+<summary><strong>Godot (4.4+)</strong></summary>
 
 1. Download `com.gladekit.mcp-bridge.zip` from the latest [Godot bridge release](https://github.com/Glade-tool/glade-mcp/releases?q=godot&expanded=true). (Grab the zip asset under **Assets** - not "Source code".) From source instead: copy `godot-bridge/addons/com.gladekit.mcp-bridge/` out of this repo.
 2. Move the `com.gladekit.mcp-bridge/` folder into your project's `addons/` directory, so the final path is `<your-godot-project>/addons/com.gladekit.mcp-bridge/plugin.cfg`.
 3. In Godot: **Project → Project Settings → Plugins** → enable **GladeKit MCP Bridge**.
+4. Open the **GladeKit** tab next to the Inspector and click **Configure** beside your AI client. That covers step 2 below for Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf and Cline.
 
 The Godot bridge starts automatically on `localhost:8766`. You should see a confirmation line in the editor Output panel:
 
@@ -48,13 +51,15 @@ The Godot bridge starts automatically on `localhost:8766`. You should see a conf
 
 The bridge writes a per-session auth token to `~/.gladekit/godot-bridge-8766.token`; the MCP server picks it up automatically, so a web page can't drive your editor through the local socket.
 
-**Supported:** Godot 4.3+ GDScript projects, Forward+ and Compatibility renderers, 2D and 3D. **Not yet supported:** Godot Mono / C# projects. The bridge is editor-only; it never runs in exported games.
+**Supported:** Godot 4.4+ GDScript projects, Forward+ and Compatibility renderers, 2D and 3D. **Not yet supported:** Godot Mono / C# projects. The bridge is editor-only; it never runs in exported games.
 
 </details>
 
 Engine auto-detection: the MCP server probes both ports on startup and exposes the matching tool set. Running both editors at once? Set `GLADEKIT_MCP_FORCE_ENGINE=unity` or `=godot` to pin a specific engine.
 
 ### 2. Connect your AI client
+
+*In Godot, the **GladeKit** tab can do this for you: install uv, then click **Configure** beside your client.*
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (one-time):
 

@@ -80,7 +80,7 @@ static func start(project_path: String, scene: String = "", extra_args: Array = 
 		args.append(scene)
 	for a in extra_args:
 		args.append(str(a))
-	# execute_with_pipe (Godot 4.3+) gives us {stdio, stderr, pid} so we
+	# execute_with_pipe (non-blocking since Godot 4.4) gives us {stdio, stderr, pid} so we
 	# can drain output incrementally instead of waiting for the process
 	# to exit (the cold-launch failure mode godot-mcp suffers from).
 	var pipe = OS.execute_with_pipe(godot_exe, args, false)

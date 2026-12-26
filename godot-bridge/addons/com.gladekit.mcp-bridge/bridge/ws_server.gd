@@ -161,12 +161,18 @@ var _last_main_tick_msec: int = 0
 # ── Diagnostics ──────────────────────────────────────────────────────────
 var _accept_log_count: int = 0
 
+# What the setup panel shows (get_status). The client fields are written by the
+# worker thread and read by the main thread, guarded by _cached_mutex.
+var _start_error: String = ""
+var _last_client_msec: int = -1
+
 
 # ── Lifecycle (main thread) ──────────────────────────────────────────────
 
 func start() -> void:
 	if _running:
 		return
+	_start_error = ""
 	# Resolve VERSION before anything reads it. Must happen before _thread
 	# spawns (the worker thread reads VERSION on every health request).
 	VERSION = _read_version()
@@ -252,6 +258,24 @@ func stop() -> void:
 	_pending_sends.clear()
 	_pending_async.clear()
 	print_rich("[color=cyan][GladeKit MCP Bridge][/color] stopped")
+
+
+## Snapshot for the setup panel. Main thread only. `msec_since_client` is -1
+## until a client has sent a request this session.
+func get_status() -> Dictionary:
+	var last_client := -1
+	if _cached_mutex != null:
+		_cached_mutex.lock()
+		last_client = _last_client_msec
+		_cached_mutex.unlock()
+	return {
+		"running": _running,
+		"port": _port,
+		"version": VERSION,
+		"tool_count": _registry.get_tool_count() if _registry != null else 0,
+		"error": _start_error,
+		"msec_since_client": -1 if last_client < 0 else Time.get_ticks_msec() - last_client,
+	}
 
 
 # ── Main-thread tick: drain tool-dispatch queue + refresh cached state ───
@@ -1169,6 +1193,12 @@ func _thread_handle_packet(peer: WebSocketPeer, packet_text: String) -> void:
 			) % [BridgeAuth.token_path(_port), BridgeAuth.ENV_OPT_OUT]
 		))
 		return
+	# Health is a liveness probe that anything may send. Any other request
+	# carried the token, so it came from a real client.
+	if endpoint != "health":
+		_cached_mutex.lock()
+		_last_client_msec = Time.get_ticks_msec()
+		_cached_mutex.unlock()
 	match endpoint:
 		"health":
 			# Thread-safe metadata. Answer directly — fast path.
@@ -1397,9 +1427,10 @@ func _resolve_port() -> int:
 func _handle_bind_failure(err: int) -> void:
 	var lines: Array = []
 	if err == ERR_ALREADY_IN_USE:
-		lines.append("Port %d is already in use." % _port)
+		_start_error = "Port %d is already in use." % _port
 	else:
-		lines.append("Could not bind to port %d (Godot error %d)." % [_port, err])
+		_start_error = "Could not bind to port %d (Godot error %d)." % [_port, err]
+	lines.append(_start_error)
 	lines.append("")
 	lines.append("Fix: set the GLADEKIT_GODOT_BRIDGE_PORT environment variable to a free port")
 	lines.append("and restart the Godot editor. Example: GLADEKIT_GODOT_BRIDGE_PORT=8868")
