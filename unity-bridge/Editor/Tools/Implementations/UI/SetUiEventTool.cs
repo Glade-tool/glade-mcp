@@ -1,3 +1,4 @@
+#if GLADE_UGUI
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -8,7 +9,6 @@ using UnityEditor;
 using UnityEditor.Events;
 using GladeAgenticAI.Core.Tools;
 
-#if GLADE_UGUI
 namespace GladeAgenticAI.Core.Tools.Implementations.UI
 {
     public class SetUiEventTool : ITool

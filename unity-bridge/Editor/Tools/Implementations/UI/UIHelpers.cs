@@ -1,3 +1,4 @@
+#if GLADE_UGUI
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,7 +8,6 @@ using UnityEngine.UI;
 using UnityEditor;
 using GladeAgenticAI.Core.Tools;
 
-#if GLADE_UGUI
 namespace GladeAgenticAI.Core.Tools.Implementations.UI
 {
     internal static class UIHelpers

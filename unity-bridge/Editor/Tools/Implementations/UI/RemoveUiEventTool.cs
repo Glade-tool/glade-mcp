@@ -1,9 +1,9 @@
+#if GLADE_UGUI
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using GladeAgenticAI.Core.Tools;
 
-#if GLADE_UGUI
 namespace GladeAgenticAI.Core.Tools.Implementations.UI
 {
     public class RemoveUiEventTool : ITool

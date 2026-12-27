@@ -200,6 +200,29 @@ def test_exemption_lists_are_current():
         )
 
 
+# ── Optional packages ────────────────────────────────────────────────────────
+
+
+def test_unity_ui_is_only_used_inside_its_guard():
+    """com.unity.ugui is optional, and no CI job compiles the bridge. A using
+    line above ``#if GLADE_UGUI`` stops the whole bridge compiling in a project
+    without that package."""
+    offenders = []
+    for cs in sorted(_editor_dir().rglob("*.cs")):
+        guards: list[str] = []
+        for number, raw in enumerate(cs.read_text(encoding="utf-8-sig").splitlines(), 1):
+            line = raw.strip()
+            if line.startswith("#if"):
+                guards.append(line[3:].strip())
+            elif line.startswith(("#else", "#elif")):
+                guards[-1] = ""
+            elif line.startswith("#endif"):
+                guards.pop()
+            elif re.match(r"using UnityEngine\.(UI|EventSystems);", line) and "GLADE_UGUI" not in guards:
+                offenders.append(f"{cs.name}:{number}")
+    assert not offenders, f"Move these below #if GLADE_UGUI: {offenders}"
+
+
 # ── Risk annotations ─────────────────────────────────────────────────────────
 # These go through _get_unity_mcp_tools, the function list_tools calls, rather
 # than passing the sets to _build_tool_list by hand. Unity shipped with no
