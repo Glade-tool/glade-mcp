@@ -30,7 +30,7 @@ https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge
 Pin to a release tag to make future updates explicit:
 
 ```
-https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge#v0.7.25
+https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge#v0.7.26
 ```
 
 Or install it from [OpenUPM](https://openupm.com/packages/com.gladekit.mcp-bridge/).

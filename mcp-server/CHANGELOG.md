@@ -4,6 +4,10 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 
 ## [Unreleased]
 
+## [0.7.26] - 2026-12-26
+
+The fixes are in the Unity bridge, so update the bridge to get them. The server moves with it, as every release does.
+
 ### Added
 
 - **A GladeKit tab in the Godot editor (Godot bridge addon v0.7.16).** It shows whether the bridge is running, whether an AI client has reached it, and has a **Configure** button that adds the MCP server to Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf or Cline. Before this, connecting a client meant finding its config file and pasting JSON. Claude Code is set up through its own `claude mcp add`; for the others the addon adds its entry and changes nothing else in the file, after saving a copy as `<file>.gladekit-backup`. A file with comments or a syntax error is left alone, and **Copy config** covers any client that isn't listed.
