@@ -22,6 +22,7 @@ the offender.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -221,6 +222,18 @@ def test_unity_ui_is_only_used_inside_its_guard():
             elif re.match(r"using UnityEngine\.(UI|EventSystems);", line) and "GLADE_UGUI" not in guards:
                 offenders.append(f"{cs.name}:{number}")
     assert not offenders, f"Move these below #if GLADE_UGUI: {offenders}"
+
+
+def test_optional_package_defines_are_not_saved_in_project_settings():
+    """A saved define outlives its package. The bridge then compiles code for a
+    package that is gone, fails, and cannot run the code that clears the define."""
+    asmdef = json.loads((_editor_dir() / "GladeKit.Bridge.asmdef").read_text(encoding="utf-8"))
+    versioned = {d["define"] for d in asmdef["versionDefines"]}
+    sync = (_editor_dir() / "Core" / "GladePackageDefines.cs").read_text(encoding="utf-8")
+    for define in ("GLADE_UGUI", "GLADE_SRP"):
+        assert define in versioned, f"{define} needs a versionDefines entry"
+        assert f'defines.Remove("{define}")' in sync, f"{define} left by older versions is never cleared"
+        assert f'= "{define}"' not in sync, f"{define} must not be saved in project settings"
 
 
 # ── Risk annotations ─────────────────────────────────────────────────────────

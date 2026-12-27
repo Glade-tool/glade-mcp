@@ -12,6 +12,8 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 
 - **The Godot minimum version is 4.4, not 4.3.** The docs said 4.3, but on 4.3 the addon failed to load: it starts games through a non-blocking pipe that Godot added in 4.4. Tested on 4.4, 4.6 and 4.8.
 - **The Unity bridge compiles when added to a project without Unity UI (`com.unity.ugui`).** 15 files imported it outside the check that is meant to skip the UI tools when the package is missing, so the whole bridge failed to compile. Those projects now get every tool except the 15 that need Unity UI.
+- **Removing Unity UI from a project no longer breaks the Unity bridge.** The bridge saved a `GLADE_UGUI` symbol in the project's settings, and after the package was removed it could no longer compile to clear it. It now detects the package at compile time, and removes the saved symbol the next time it loads. If a project is already stuck, delete `GLADE_UGUI` from **Project Settings > Player > Scripting Define Symbols**.
+- **The 15 Unity UI tools work when the build target isn't desktop.** The symbol was saved only for desktop targets, so a project set to build for WebGL had no `create_canvas`, `create_ui_element` or the other UI tools.
 
 ## [0.7.25] - 2026-12-23
 
