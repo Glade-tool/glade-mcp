@@ -434,6 +434,16 @@ func test_duplicate_node_happy() -> void:
 	assert_not_null(_sandbox.find_child("Clone", false, false))
 
 
+func test_duplicate_node_unnamed_copy_gets_a_readable_name() -> void:
+	var src := Node3D.new()
+	src.name = "Enemy"
+	_sandbox.add_child(src)
+	src.owner = EditorInterface.get_edited_scene_root()
+	var r := _run("duplicate_node", {"node_path": "%s/Enemy" % SANDBOX_NAME})
+	assert_true(r.success)
+	assert_not_null(_sandbox.get_node_or_null("Enemy2"), "got '%s'" % str(r.get("duplicate_path")))
+
+
 func test_duplicate_node_missing_arg() -> void:
 	var r := _run("duplicate_node", {})
 	assert_false(r.success)
