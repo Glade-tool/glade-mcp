@@ -4,6 +4,15 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 
 ## [Unreleased]
 
+### Fixed
+
+- **`set_node_transform` accepts blank optional values (Godot bridge addon).** Some AI clients fill in every field, sending `rotation: ""` on a plain move, and the call was refused. A blank vector now means "leave unchanged", in `set_node_transform_batch` too. A partly blank one such as `",3,"` is still refused.
+- **A refused transform lists every problem at once.** It reported only the first, so a call with two bad vectors took two retries.
+
+### Changed
+
+- **Godot tools that place a node say when to set `parent_path`.** "Put a cube on top of the crate" could make the cube a child of the crate, so it moved and was deleted with it. The descriptions now say to leave the parent out for placement.
+
 ## [0.7.26] - 2026-12-26
 
 The fixes are in the Unity bridge, so update the bridge to get them. The server moves with it, as every release does.

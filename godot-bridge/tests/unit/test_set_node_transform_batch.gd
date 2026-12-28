@@ -47,6 +47,15 @@ func test_prepare_entry_own_values_win_over_batch_defaults() -> void:
 	assert_eq(e["operation"], "set", "an entry's own operation must win")
 
 
+func test_prepare_entry_blank_values_take_the_batch_default() -> void:
+	var e := BatchTool.prepare_entry(
+		{"node_path": "Coin1", "position": "1,0,0", "rotation": "", "space": ""},
+		{"space": "global"}
+	)
+	assert_eq(e["space"], "global")
+	assert_false(e.has("rotation"))
+
+
 func test_prepare_entry_does_not_inherit_unrelated_batch_args() -> void:
 	var e := BatchTool.prepare_entry({"node_path": "Coin1"}, {"transforms": [], "position": "9,9,9"})
 	assert_false(e.has("transforms"))

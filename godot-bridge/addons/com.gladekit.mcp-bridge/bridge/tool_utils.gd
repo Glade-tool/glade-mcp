@@ -195,6 +195,32 @@ static func vector_arg_problem(args: Dictionary, key: String, sizes: Array) -> S
 	return "%s must be a '%s' vector." % [key, example]
 
 
+## Every problem vector_arg_problem finds across `keys`, joined, or "" for none.
+## Reported together so a call with two bad vectors costs one retry, not two.
+static func vector_args_problems(args: Dictionary, keys: Array, sizes: Array) -> String:
+	var problems: PackedStringArray = []
+	for key in keys:
+		var problem: String = vector_arg_problem(args, key, sizes)
+		if problem != "":
+			problems.append(problem)
+	return " ".join(problems)
+
+
+## A copy of args without the listed keys whose value is null or a blank string.
+## Some clients fill every optional field, sending rotation="" on a plain move;
+## that means "not given". A partly blank vector (",3,") is kept, so it still
+## fails vector_arg_problem. List only keys where a blank has no meaning.
+static func without_blank_args(args: Dictionary, keys: Array) -> Dictionary:
+	var out: Dictionary = args.duplicate()
+	for key in keys:
+		if not out.has(key):
+			continue
+		var v = out[key]
+		if v == null or (v is String and (v as String).strip_edges().is_empty()):
+			out.erase(key)
+	return out
+
+
 static func parse_vector2_arg(args: Dictionary, key: String, default_value: Vector2 = Vector2.ZERO) -> Vector2:
 	if not args.has(key):
 		return default_value

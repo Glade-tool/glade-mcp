@@ -1,8 +1,8 @@
 extends "res://addons/com.gladekit.mcp-bridge/tools/i_tool.gd"
 
 # Sets position, rotation, and/or scale on a Node3D or Node2D. Each
-# component is independent — omitting an arg leaves that component
-# unchanged. Rotation values are in degrees (Euler for Node3D).
+# component is independent — omitting an arg, or sending it blank, leaves
+# that component unchanged. Rotation values are in degrees (Euler for Node3D).
 #
 # Args:
 #   node_path: String (required) — target node.
@@ -19,6 +19,9 @@ extends "res://addons/com.gladekit.mcp-bridge/tools/i_tool.gd"
 
 const ToolUtils = preload("res://addons/com.gladekit.mcp-bridge/bridge/tool_utils.gd")
 
+# Optional args where a blank value means "not given".
+const OPTIONAL_KEYS := ["position", "rotation", "scale", "space", "operation"]
+
 
 func _init() -> void:
 	tool_name = "set_node_transform"
@@ -32,6 +35,13 @@ func execute(args: Dictionary) -> Dictionary:
 	var node: Node = ToolUtils.find_node_by_path(node_path)
 	if node == null:
 		return ToolUtils.error("Node '%s' not found" % node_path)
+	return apply_to(node, args, node_path)
+
+
+# Everything after node lookup, so the headless unit suite can test it: finding
+# a node by path needs a live EditorInterface.
+func apply_to(node: Node, raw_args: Dictionary, node_path: String) -> Dictionary:
+	var args: Dictionary = ToolUtils.without_blank_args(raw_args, OPTIONAL_KEYS)
 
 	# At least one transform component must be present — a call with only
 	# node_path silently mutates nothing, which makes the agent believe
@@ -54,17 +64,15 @@ func execute(args: Dictionary) -> Dictionary:
 	var operation: String = ToolUtils.parse_string_arg(args, "operation", "set").to_lower()
 
 	if node is Node3D:
-		for key in ["position", "rotation", "scale"]:
-			var problem: String = ToolUtils.vector_arg_problem(args, key, [3])
-			if problem != "":
-				return ToolUtils.error(problem)
+		var problems: String = ToolUtils.vector_args_problems(args, ["position", "rotation", "scale"], [3])
+		if problems != "":
+			return ToolUtils.error(problems)
 		return _apply_3d(node, args, is_global, operation, node_path)
 	if node is Node2D:
 		# 2D rotation is a scalar, so only position and scale are vectors here.
-		for key in ["position", "scale"]:
-			var problem: String = ToolUtils.vector_arg_problem(args, key, [2, 3])
-			if problem != "":
-				return ToolUtils.error(problem)
+		var problems: String = ToolUtils.vector_args_problems(args, ["position", "scale"], [2, 3])
+		if problems != "":
+			return ToolUtils.error(problems)
 		return _apply_2d(node, args, is_global, operation, node_path)
 	return ToolUtils.error("Node '%s' is %s — transforms only apply to Node3D / Node2D" % [node_path, node.get_class()])
 

@@ -150,6 +150,13 @@ func test_vector_arg_problem_rejects_dictionary_missing_an_axis() -> void:
 	assert_string_contains(p, "missing 'x'")
 
 
+func test_without_blank_args_drops_only_listed_blank_values() -> void:
+	var args := {"rotation": "", "scale": "  ", "position": ",3,", "space": null, "name": ""}
+	var out := ToolUtils.without_blank_args(args, ["position", "rotation", "scale", "space"])
+	assert_eq(out, {"position": ",3,", "name": ""})
+	assert_true(args.has("rotation"), "the caller's dictionary is left alone")
+
+
 # ── serialize_vector3 ─────────────────────────────────────────────────────
 
 func test_serialize_vector3_format() -> void:

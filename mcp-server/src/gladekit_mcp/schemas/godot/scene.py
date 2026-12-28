@@ -190,7 +190,10 @@ TOOLS: List[Dict] = [
                     },
                     "parent_path": {
                         "type": "string",
-                        "description": "Scene-relative parent path. Defaults to scene root.",
+                        "description": (
+                            "Scene-relative parent path. Defaults to scene root; leave it out to place a "
+                            "node on or near another one. A child moves, scales and is deleted with its parent."
+                        ),
                     },
                 },
             },
@@ -221,7 +224,10 @@ TOOLS: List[Dict] = [
                     },
                     "parent_path": {
                         "type": "string",
-                        "description": "Scene-relative parent path. Defaults to scene root.",
+                        "description": (
+                            "Scene-relative parent path. Defaults to scene root; leave it out to place a "
+                            "node on or near another one. A child moves, scales and is deleted with its parent."
+                        ),
                     },
                     "position": {
                         "type": "string",
@@ -317,7 +323,10 @@ TOOLS: List[Dict] = [
                     },
                     "parent_path": {
                         "type": "string",
-                        "description": "Scene-relative parent path. Defaults to scene root.",
+                        "description": (
+                            "Scene-relative parent path. Defaults to scene root; leave it out to place a "
+                            "node on or near another one. A child moves, scales and is deleted with its parent."
+                        ),
                     },
                     "position": {
                         "type": "string",
@@ -720,7 +729,7 @@ TOOLS: List[Dict] = [
                     },
                     "position": {
                         "type": "string",
-                        "description": "Vector as 'x,y,z' (or 'x,y' for Node2D).",
+                        "description": "Exactly 'x,y,z' (or 'x,y' for Node2D). Omit to leave unchanged.",
                     },
                     "rotation": {
                         "type": "string",

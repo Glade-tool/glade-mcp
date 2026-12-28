@@ -76,7 +76,10 @@ TOOLS: List[Dict] = [
                     },
                     "parent_path": {
                         "type": "string",
-                        "description": "Scene-relative parent. Default scene root.",
+                        "description": (
+                            "Scene-relative parent path. Defaults to scene root; leave it out to place a "
+                            "node on or near another one. A child moves, scales and is deleted with its parent."
+                        ),
                     },
                     "position": {
                         "type": "string",
