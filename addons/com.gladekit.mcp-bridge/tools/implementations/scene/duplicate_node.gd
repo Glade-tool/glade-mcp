@@ -40,7 +40,8 @@ func execute(args: Dictionary) -> Dictionary:
 	if not requested_name.is_empty():
 		copy.name = requested_name
 
-	parent.add_child(copy)
+	# Readable name, so an unnamed copy is "Enemy2" and not "@CharacterBody3D@42".
+	parent.add_child(copy, true)
 	# Set owner on the duplicate AND all its descendants so the entire subtree
 	# saves with the scene.
 	_set_owner_recursive(copy, root)

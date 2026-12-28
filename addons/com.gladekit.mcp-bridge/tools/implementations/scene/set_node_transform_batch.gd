@@ -99,7 +99,10 @@ static func prepare_entry(raw_entry: Dictionary, batch_args: Dictionary) -> Dict
 	model writing {"nodePath": ...} inside an entry would otherwise land on an
 	unread key and get a silent no-op. An entry's own space/operation always
 	wins over the batch-wide value."""
-	var entry: Dictionary = ToolUtils.normalize_args(raw_entry)
+	# Blank first, so an entry's space="" takes the batch-wide value.
+	var entry: Dictionary = ToolUtils.without_blank_args(
+		ToolUtils.normalize_args(raw_entry), SetNodeTransformTool.OPTIONAL_KEYS
+	)
 	for key in _INHERITED_KEYS:
 		if not entry.has(key) and batch_args.has(key):
 			entry[key] = batch_args[key]
