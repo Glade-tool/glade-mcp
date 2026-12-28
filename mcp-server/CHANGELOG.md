@@ -7,7 +7,9 @@ All notable changes to `gladekit-mcp` are documented here. Format follows [Keep 
 ### Fixed
 
 - **`set_node_transform` accepts blank optional values (Godot bridge addon).** Some AI clients fill in every field, sending `rotation: ""` on a plain move, and the call was refused. A blank vector now means "leave unchanged", in `set_node_transform_batch` too. A partly blank one such as `",3,"` is still refused.
-- **A refused transform lists every problem at once.** It reported only the first, so a call with two bad vectors took two retries.
+- **A blank `scale` no longer shrinks objects to nothing (Unity bridge).** Blank vectors were read as `0,0,0` and blank colors as white, so `set_transform` with `scale: ""` made the object vanish and reported success. Every tool now treats a blank position, rotation, scale, size, anchor or color as "not given".
+- **The Unity bridge refuses vectors it can't read.** `",3,"` was applied as `0,3,0`. It is now an error that lists every bad value, and so is a transform call with nothing to change. `set_transform_batch` reports the entries that failed.
+- **A refused Godot transform lists every problem at once.** It reported only the first, so a call with two bad vectors took two retries.
 
 ### Changed
 

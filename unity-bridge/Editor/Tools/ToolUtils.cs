@@ -395,6 +395,49 @@ namespace GladeAgenticAI.Core.Tools
             return new Vector4(x, y, z, w);
         }
 
+        // Args the tools read with ParseVector2/ParseVector3 and ParseColor. Those parsers
+        // turn anything unreadable into zero (white for a color), so a blank scale made an
+        // object vanish while the tool reported success. test_registry_unity.py fails when
+        // a tool reads a key that is missing here.
+        private static readonly string[] VectorArgKeys =
+        {
+            "position", "rotation", "scale", "size", "center", "startPosition", "endPosition",
+            "anchoredPosition", "anchorMin", "anchorMax", "pivot"
+        };
+
+        private static readonly string[] ColorArgKeys =
+        {
+            "color", "backgroundColor", "fogColor", "ambientColor", "startColor", "colorOverLifetime"
+        };
+
+        /// <summary>
+        /// Removes blank vector and color args, because some AI clients fill in every
+        /// optional field and a blank means "not given". Returns what is wrong with the
+        /// vectors that are left, all in one message, or null when every one is readable.
+        /// </summary>
+        public static string CleanVectorArgs(Dictionary<string, object> args)
+        {
+            if (args == null) return null;
+            foreach (string key in VectorArgKeys.Concat(ColorArgKeys))
+            {
+                if (args.TryGetValue(key, out var value) && string.IsNullOrWhiteSpace(value?.ToString()))
+                    args.Remove(key);
+            }
+
+            var problems = new List<string>();
+            foreach (string key in VectorArgKeys)
+            {
+                // Numbers arrive as float: some tools take a plain number under these names.
+                if (!args.TryGetValue(key, out var value) || !(value is string text)) continue;
+                bool readable = text.Split(',').All(part => float.TryParse(part.Trim(),
+                    System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _));
+                if (!readable)
+                    problems.Add($"{key} '{text}' has a blank or non-numeric component. Send every component, " +
+                                 "such as '0,1,0'; to change one axis, read the current value first.");
+            }
+            return problems.Count == 0 ? null : string.Join(" ", problems);
+        }
+
         public static string GetDefaultShaderForRenderPipeline()
         {
 #if GLADE_SRP

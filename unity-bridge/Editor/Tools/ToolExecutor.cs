@@ -87,6 +87,13 @@ namespace GladeAgenticAI.Services
             return null;
         }
 
+        /// <summary>Drops blank vector args; returns error JSON if one that is left can't be read.</summary>
+        private static string RejectIfAnyVectorUnreadable(Dictionary<string, object> args)
+        {
+            string problem = ToolUtils.CleanVectorArgs(args);
+            return problem == null ? null : ToolUtils.CreateErrorResponse(problem);
+        }
+
         public static string ExecuteTool(string toolName, string argumentsJson)
         {
             try
@@ -97,6 +104,8 @@ namespace GladeAgenticAI.Services
                 if (traversalErr != null) return traversalErr;
                 var demoErr = RejectIfAnyArgPathIsDemoDisallowed(args);
                 if (demoErr != null) return demoErr;
+                var vectorErr = RejectIfAnyVectorUnreadable(args);
+                if (vectorErr != null) return vectorErr;
 
                 var tool = _registry.GetTool(toolName);
                 if (tool != null)
@@ -139,6 +148,8 @@ namespace GladeAgenticAI.Services
                 if (traversalErr != null) return new AsyncBeginResult { ImmediateResult = traversalErr };
                 var demoErr = RejectIfAnyArgPathIsDemoDisallowed(args);
                 if (demoErr != null) return new AsyncBeginResult { ImmediateResult = demoErr };
+                var vectorErr = RejectIfAnyVectorUnreadable(args);
+                if (vectorErr != null) return new AsyncBeginResult { ImmediateResult = vectorErr };
 
                 var handle = asyncTool.BeginExecute(args);
                 return new AsyncBeginResult { Handle = handle };

@@ -236,6 +236,25 @@ def test_optional_package_defines_are_not_saved_in_project_settings():
         assert f'= "{define}"' not in sync, f"{define} must not be saved in project settings"
 
 
+def test_every_vector_and_color_arg_is_checked_for_blanks():
+    """The C# parsers turn a blank into 0,0,0, which once shrank objects to
+    nothing. ToolUtils.CleanVectorArgs drops blanks first, but only for the
+    fields it lists, so a tool reading a new one has to add it there."""
+    tools = _editor_dir() / "Tools"
+    utils = (tools / "ToolUtils.cs").read_text(encoding="utf-8-sig")
+    listed = {
+        kind: set(re.findall(r'"(\w+)"', re.search(rf"{kind}ArgKeys =\s*\{{(.*?)\}};", utils, re.S)[1]))
+        for kind in ("Vector", "Color")
+    }
+    read = {"Vector": set(), "Color": set()}
+    for cs in (tools / "Implementations").rglob("*.cs"):
+        for kind, key in re.findall(r'Parse(Vector|Color)\d?\(args\["(\w+)"\]', cs.read_text(encoding="utf-8-sig")):
+            read[kind].add(key)
+    assert "scale" in read["Vector"] and "color" in read["Color"], "the scan found nothing"
+    for kind, keys in read.items():
+        assert keys <= listed[kind], f"Add {sorted(keys - listed[kind])} to {kind}ArgKeys in ToolUtils.cs"
+
+
 # ── Risk annotations ─────────────────────────────────────────────────────────
 # These go through _get_unity_mcp_tools, the function list_tools calls, rather
 # than passing the sets to _build_tool_list by hand. Unity shipped with no

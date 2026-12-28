@@ -25,6 +25,11 @@ namespace GladeAgenticAI.Core.Tools.Implementations.Transform
             if (obj == null)
                 return ToolUtils.CreateErrorResponse($"GameObject '{gameObjectPath}' not found");
 
+            // Without this, a call that moves nothing reports success and the model acts on
+            // a transform it never set.
+            if (!ToolUtils.HasArg(args, "position") && !ToolUtils.HasArg(args, "rotation") && !ToolUtils.HasArg(args, "scale"))
+                return ToolUtils.CreateErrorResponse("A transform call needs at least one of position, rotation, or scale");
+
             UnityEngine.Transform t = obj.transform;
 
             // Capture previous state for revert

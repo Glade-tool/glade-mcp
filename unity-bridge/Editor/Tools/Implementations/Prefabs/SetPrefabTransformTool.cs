@@ -20,6 +20,11 @@ namespace GladeAgenticAI.Core.Tools.Implementations.Prefabs
             if (string.IsNullOrEmpty(prefabPath))
                 return ToolUtils.CreateErrorResponse("prefabPath is required");
 
+            // Without this, a call that moves nothing reports success and the model acts on
+            // a transform it never set.
+            if (!ToolUtils.HasArg(args, "position") && !ToolUtils.HasArg(args, "rotation") && !ToolUtils.HasArg(args, "scale"))
+                return ToolUtils.CreateErrorResponse("set_prefab_transform needs at least one of position, rotation, or scale");
+
             // Normalize path
             if (!prefabPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
                 prefabPath = "Assets/" + prefabPath;
