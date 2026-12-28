@@ -6,12 +6,12 @@
     "url": "https://github.com/Glade-tool/glade-mcp",
     "source": "github"
   },
-  "version": "0.7.26",
+  "version": "0.7.27",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "gladekit-mcp",
-      "version": "0.7.26",
+      "version": "0.7.27",
       "transport": {
         "type": "stdio"
       }
